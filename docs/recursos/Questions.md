@@ -61,7 +61,7 @@
 +-------------------------------------------------------+
 ```
 
-### CheckBox con especifique.
+### CheckBox activado con especifique posterior.
 
 ```text
 
@@ -79,6 +79,42 @@
 |  |  |      +--------------------------+         |  |  | <-- TextInputLayout (OutlinedBox)
 |  |  |      | especifique opción 3     |         |  |  | <-- TextInputEditText 
 |  |  |      +--------------------------+         |  |  |
+|  |  +-------------------------------------------+  |  |
+|  +-------------------------------------------------+  |
++-------------------------------------------------------+
+```
+
+### CheckBox desactivado con especifique anterior.
+
+```text
+
++------------------------------------------------------+ <-- MaterialCardView (cornerRadius 12dp)
+|  +-------------------------------------------------+  | <-- LinearLayout (vertical u horizontal)
+|  |   Título Subpregunta                            |  | <-- TextView (id: tvQuestionSubTitle, bold,TextSize:14sp)
+|  |   Subtítulo Subpregunta                         |  | <-- TextView (id: tvSubQuestionSubTitle,TextSize:14sp)
+|  |  +-------------------------------------------+  |  | 
+|  |  |      +--------------------------+         |  |  | <-- TextInputLayout (OutlinedBox)
+|  |  |      | especifique opción 1     |         |  |  | <-- TextInputEditText 
+|  |  |      +--------------------------+         |  |  |
+|  |  |  [ ] Opción 1 (seleccionada)              |  |  | <-- MaterialCheckBox (id: cbOption3)
+|  |  +-------------------------------------------+  |  |
+|  +-------------------------------------------------+  |
++-------------------------------------------------------+
+```
+
+### CheckBox desactivado con EditText y Spinner anterior.(completar 529)
+
+```text
+
++------------------------------------------------------+ <-- MaterialCardView (cornerRadius 12dp)
+|  +-------------------------------------------------+  | <-- LinearLayout (vertical u horizontal)
+|  |   Título Subpregunta                            |  | <-- TextView (id: tvQuestionSubTitle, bold,TextSize:14sp)
+|  |   Subtítulo Subpregunta                         |  | <-- TextView (id: tvSubQuestionSubTitle,TextSize:14sp)
+|  |  +-------------------------------------------+  |  | 
+|  |  |      +--------------------------+         |  |  | <-- TextInputLayout (OutlinedBox)
+|  |  |      | especifique opción 1     |         |  |  | <-- TextInputEditText 
+|  |  |      +--------------------------+         |  |  |
+|  |  |  [ ] Opción 1 (seleccionada)              |  |  | <-- MaterialCheckBox (id: cbOption3)
 |  |  +-------------------------------------------+  |  |
 |  +-------------------------------------------------+  |
 +-------------------------------------------------------+
@@ -154,6 +190,25 @@
 |  +-------------------------------------------------+  |
 +-------------------------------------------------------+
 ```
+### RadioGroup desactivado con EditText.
+
+```text
+
++-------------------------------------------------------+ <-- MaterialCardView (cornerRadius 12dp)
+|  +-------------------------------------------------+  | <-- LinearLayout (vertical u horizontal)
+|  |   Título Subpregunta                            |  | <-- TextView (id: tvQuestionSubTitle, bold,TextSize:14sp)
+|  |   Subtítulo Subpregunta                         |  | <-- TextView (id: tvSubQuestionSubTitle,TextSize:14sp)
+|  |  +-------------------------------------------+  |  | <-- RadioGroup(orientation:vertical u horizontal)
+|  |  |      +----------------------------+       |  |  | <-- TextInputLayout (OutlinedBox)
+|  |  |      | Bloqueado por opción 1,2,3 |       |  |  | <-- TextInputEditText 
+|  |  |      +----------------------------+       |  |  |
+|  |  |  (•) Opción 1                             |  |  | <-- MaterialRadioButton
+|  |  |  ( ) Opción 2                             |  |  | <-- MaterialRadioButton
+|  |  |  ( ) Opción 3                             |  |  | <-- MaterialRadioButton
+|  |  +-------------------------------------------+  |  |
+|  +-------------------------------------------------+  |
++-------------------------------------------------------+
+```
 
 ### Especificaciones de componentes :
 * **Componente de pregunta :** Este debe aparecer siempre para cada pregunta.
@@ -221,7 +276,6 @@
 +-------------------------------------------------------+ <-- LinearLayout (id: lyContainer,vertical, padding 4dp)
 |                                                       | <-- MaterialCardView (id: cardViewSection,cornerRadius 12dp,visibility:gone)
 |                                                       | <-- MaterialCardView (id: cardViewSubSection,cornerRadius 12dp,visibility:gone)
-|                                                       |
 |  +-------------------------------------------------+  | <-- MaterialCardView (id: cardViewQuestions,cornerRadius 12dp)
 |  |  +-------------------------------------------+  |  | <-- LinearLayout (id: lyContainerQuestion,vertical, padding 4dp)
 |  |  | 501                                       |  |  | <-- TextView (id: tvQuestionTitle, bold,TextSize:14sp)
@@ -256,7 +310,6 @@
 +-------------------------------------------------------+ <-- LinearLayout (id: lyContainer,vertical, padding 4dp)
 |                                                       | <-- MaterialCardView (id: cardViewSection,cornerRadius 12dp,visibility:gone)
 |                                                       | <-- MaterialCardView (id: cardViewSubSection,cornerRadius 12dp,visibility:gone)
-|                                                       |
 |  +-------------------------------------------------+  | <-- MaterialCardView (id: cardViewQuestions,cornerRadius 12dp)
 |  |  +-------------------------------------------+  |  | <-- LinearLayout (id: lyContainerQuestion,vertical, padding 4dp)
 |  |  | 501B.¿CUÁNTO TIEMPO TRABAJA UD.           |  |  | <-- TextView (id: tvQuestionTitle, bold,TextSize:14sp)
@@ -284,32 +337,112 @@
 |                                                       | <-- MaterialCardView (cornerRadius 12dp,visibility:gone)
 +-------------------------------------------------------+
 
-+-------------------------------------------------------+ <-- LinearLayout (vertical, padding 4dp)
-|  +-------------------------------------------------+  | <-- MaterialCardView (cornerRadius 12dp)
-|  |  +-------------------------------------------+  |  | <-- LinearLayout (vertical, padding 4dp)
-|  |  | 501B.¿CUÁNTAS HORAS TRABAJA UD.           |  |  | <-- TextView (id: tvQuestionTitle, bold,TextSize:14sp)
-|  |  |                                           |  |  | <-- TextView (id: tvQuestionSubTitle,TextSize:14sp,No visible)
-|  |  | +---------------------------------------+ |  |  | <-- LinearLayout (vertical)
-|  |  | | +-----------------------------------+ | |  |  | <-- MaterialCardView (cornerRadius 12dp)
-|  |  | | | +-------------------------------+ | | |  |  | <-- LinearLayout (horizontal)
-|  |  | | | |             +---------------+ | | | |  |  | <-- TextView (id: tvQuestionSubTitle, bold,TextSize:14sp) / TextView (id: tvSubQuestionSubTitle,TextSize:14sp,No visible) / TextInputLayout (OutlinedBox)
-|  |  | | | | Domingo:    | Escriba Aquí  | | | | |  |  | <-- TextInputEditText (id: etAnswer)
-|  |  | | | |             +---------------+ | | | |  |  |
++-------------------------------------------------------+ <-- LinearLayout (id: lyContainer,vertical, padding 4dp)
+|                                                       | <-- MaterialCardView (id: cardViewSection,cornerRadius 12dp,visibility:gone)
+|                                                       | <-- MaterialCardView (id: cardViewSubSection,cornerRadius 12dp,visibility:gone)
+|  +-------------------------------------------------+  | <-- MaterialCardView (id: cardViewQuestions,cornerRadius 12dp)
+|  |  +-------------------------------------------+  |  | <-- LinearLayout (id: lyContainerQuestion,vertical, padding 4dp)
+|  |  | 501C.¿CUÁNTAS HORAS TRABAJO EN LA SEMANA  |  |  | <-- TextView (id: tvQuestionTitle, bold,TextSize:14sp)
+|  |  |                                           |  |  | <-- TextView (id: tvQuestionSubTitle,TextSize:14sp,visibility:gone)
+|  |  | +---------------------------------------+ |  |  | <-- LinearLayout (id: lyContainerSubQuestions,vertical)
+|  |  | |                                       | |  |  | 
+|  |  | | +-----------------------------------+ | |  |  | <-- MaterialCardView (id: cardViewSubQuestions,cornerRadius 12dp)
+|  |  | | | +-------------------------------+ | | |  |  | <-- LinearLayout (Horizontal) 
+|  |  | | | |           +-----------------+ | | | |  |  | <-- TextView (id: tvQuestionSubTitle, bold,TextSize:14sp) /TextView (id: tvSubQuestionSubTitle,TextSize:14sp,visibility:gone) /TextInputLayout (OutlinedBox)
+|  |  | | | | Domingo:  | Escriba Aquí    | | | | |  |  | <-- TextInputEditText (id: etAnswer)
+|  |  | | | |           +-----------------+ | | | |  |  |
 |  |  | | | +-------------------------------| | | |  |  |
-|  |  | | +-----------------------------------+ | |  |  |            
-|  |  | +---------------------------------------+ |  |  |
-|  |  | +---------------------------------------+ |  |  | <-- LinearLayout (vertical)
-|  |  | | +-----------------------------------+ | |  |  | <-- MaterialCardView (cornerRadius 12dp)
-|  |  | | | +-------------------------------+ | | |  |  | <-- LinearLayout (horizontal)
-|  |  | | | |             +---------------+ | | | |  |  | <-- TextView (id: tvQuestionSubTitle, bold,TextSize:14sp) / TextView (id: tvSubQuestionSubTitle,TextSize:14sp,No visible) / TextInputLayout (OutlinedBox)
-|  |  | | | | Lunes:      | Escriba Aquí  | | | | |  |  | <-- TextInputEditText (id: etAnswer)
-|  |  | | | |             +---------------+ | | | |  |  |
+|  |  | | +-----------------------------------+ | |  |  | 
+|  |  | | +-----------------------------------+ | |  |  | <-- MaterialCardView (id: cardViewSubQuestions,cornerRadius 12dp)
+|  |  | | | +-------------------------------+ | | |  |  | <-- LinearLayout (Horizontal) 
+|  |  | | | |           +-----------------+ | | | |  |  | <-- TextView (id: tvQuestionSubTitle, bold,TextSize:14sp) /TextView (id: tvSubQuestionSubTitle,TextSize:14sp,visibility:gone) /TextInputLayout (OutlinedBox)
+|  |  | | | | Lunes:    | Escriba Aquí    | | | | |  |  | <-- TextInputEditText (id: etAnswer)
+|  |  | | | |           +-----------------+ | | | |  |  |
 |  |  | | | +-------------------------------| | | |  |  |
-|  |  | | +-----------------------------------+ | |  |  |            
+|  |  | | +-----------------------------------+ | |  |  |
+|  |  | | +-----------------------------------+ | |  |  | <-- MaterialCardView (id: cardViewSubQuestions,cornerRadius 12dp)
+|  |  | | | +-------------------------------+ | | |  |  | <-- LinearLayout (Horizontal) 
+|  |  | | | |           +-----------------+ | | | |  |  | <-- TextView (id: tvQuestionSubTitle, bold,TextSize:14sp) /TextView (id: tvSubQuestionSubTitle,TextSize:14sp,visibility:gone) /TextInputLayout (OutlinedBox)
+|  |  | | | | Martes   :| Escriba Aquí    | | | | |  |  | <-- TextInputEditText (id: etAnswer)
+|  |  | | | |           +-----------------+ | | | |  |  |
+|  |  | | | +-------------------------------| | | |  |  |
+|  |  | | +-----------------------------------+ | |  |  |
+|  |  | | +-----------------------------------+ | |  |  | <-- MaterialCardView (id: cardViewSubQuestions,cornerRadius 12dp)
+|  |  | | | +-------------------------------+ | | |  |  | <-- LinearLayout (Horizontal) 
+|  |  | | | |           +-----------------+ | | | |  |  | <-- TextView (id: tvQuestionSubTitle, bold,TextSize:14sp) /TextView (id: tvSubQuestionSubTitle,TextSize:14sp,visibility:gone) /TextInputLayout (OutlinedBox)
+|  |  | | | | Miercoles:| Escriba Aquí    | | | | |  |  | <-- TextInputEditText (id: etAnswer)
+|  |  | | | |           +-----------------+ | | | |  |  |
+|  |  | | | +-------------------------------| | | |  |  |
+|  |  | | +-----------------------------------+ | |  |  |
+|  |  | | +-----------------------------------+ | |  |  | <-- MaterialCardView (id: cardViewSubQuestions,cornerRadius 12dp)
+|  |  | | | +-------------------------------+ | | |  |  | <-- LinearLayout (Horizontal) 
+|  |  | | | |           +-----------------+ | | | |  |  | <-- TextView (id: tvQuestionSubTitle, bold,TextSize:14sp) /TextView (id: tvSubQuestionSubTitle,TextSize:14sp,visibility:gone) /TextInputLayout (OutlinedBox)
+|  |  | | | | Jueves   :| Escriba Aquí    | | | | |  |  | <-- TextInputEditText (id: etAnswer)
+|  |  | | | |           +-----------------+ | | | |  |  |
+|  |  | | | +-------------------------------| | | |  |  |
+|  |  | | +-----------------------------------+ | |  |  |
+|  |  | | +-----------------------------------+ | |  |  | <-- MaterialCardView (id: cardViewSubQuestions,cornerRadius 12dp)
+|  |  | | | +-------------------------------+ | | |  |  | <-- LinearLayout (Horizontal) 
+|  |  | | | |           +-----------------+ | | | |  |  | <-- TextView (id: tvQuestionSubTitle, bold,TextSize:14sp) /TextView (id: tvSubQuestionSubTitle,TextSize:14sp,visibility:gone) /TextInputLayout (OutlinedBox)
+|  |  | | | | Viernes  :| Escriba Aquí    | | | | |  |  | <-- TextInputEditText (id: etAnswer)
+|  |  | | | |           +-----------------+ | | | |  |  |
+|  |  | | | +-------------------------------| | | |  |  |
+|  |  | | +-----------------------------------+ | |  |  |
+|  |  | | +-----------------------------------+ | |  |  | <-- MaterialCardView (id: cardViewSubQuestions,cornerRadius 12dp)
+|  |  | | | +-------------------------------+ | | |  |  | <-- LinearLayout (Horizontal) 
+|  |  | | | |           +-----------------+ | | | |  |  | <-- TextView (id: tvQuestionSubTitle, bold,TextSize:14sp) /TextView (id: tvSubQuestionSubTitle,TextSize:14sp,visibility:gone) /TextInputLayout (OutlinedBox)
+|  |  | | | | Sabado   :| Escriba Aquí    | | | | |  |  | <-- TextInputEditText (id: etAnswer)
+|  |  | | | |           +-----------------+ | | | |  |  |
+|  |  | | | +-------------------------------| | | |  |  |
+|  |  | | +-----------------------------------+ | |  |  |
+|  |  | | +-----------------------------------+ | |  |  | <-- MaterialCardView (id: cardViewSubQuestions,cornerRadius 12dp)
+|  |  | | | +-------------------------------+ | | |  |  | <-- LinearLayout (Horizontal) 
+|  |  | | | |                               | | | |  |  | 
+|  |  | | | | Total    :      0             | | | |  |  | <-- TextView (bold,TextSize:14sp) /TextView (bold,TextSize:14sp)
+|  |  | | | |                               | | | |  |  |
+|  |  | | | +-------------------------------| | | |  |  |
+|  |  | | +-----------------------------------+ | |  |  |
+|  |  | |                                       | |  |  |             
 |  |  | +---------------------------------------+ |  |  |
 |  |  +-------------------------------------------+  |  |
 |  +-------------------------------------------------+  |
-|                                                       |
+|                                                       | <-- MaterialCardView (cornerRadius 12dp,visibility:gone)
++-------------------------------------------------------+
+
++-------------------------------------------------------+ <-- LinearLayout (id: lyContainer,vertical, padding 4dp)
+|                                                       | <-- MaterialCardView (id: cardViewSection,cornerRadius 12dp,visibility:gone)
+|                                                       | <-- MaterialCardView (id: cardViewSubSection,cornerRadius 12dp,visibility:gone)
+|  +-------------------------------------------------+  | <-- MaterialCardView (id: cardViewQuestions,cornerRadius 12dp)
+|  |  +-------------------------------------------+  |  | <-- LinearLayout (id: lyContainerQuestion,vertical, padding 4dp)
+|  |  | 501D. ¿Cuanto fue el ingreso total en el  |  |  | <-- TextView (id: tvQuestionTitle, bold,TextSize:14sp)
+|  |  |       mes anterior por los siguientes     |  |  |
+|  |  |       conceptos.                          |  |  |
+|  |  |                                           |  |  | <-- TextView (id: tvQuestionSubTitle,TextSize:14sp,visibility:gone)
+|  |  | +---------------------------------------+ |  |  | <-- LinearLayout (id: lyContainerSubQuestions,vertical)
+|  |  | |                                       | |  |  | 
+|  |  | | +-----------------------------------+ | |  |  | <-- MaterialCardView (id: cardViewSubQuestions,cornerRadius 12dp)
+|  |  | | | +-------------------------------+ | | |  |  | <-- LinearLayout (vertical)
+|  |  | | | | A. Ingreso Total              | | | |  |  | <-- TextView (id: tvQuestionSubTitle, bold,TextSize:14sp) 
+|  |  | | | |                               | | | |  |  | <-- TextView (id: tvSubQuestionSubTitle,TextSize:14sp,visibility:gone) 
+|  |  | | | | +---------------------------+ | | | |  |  | <-- TextInputLayout (OutlinedBox)
+|  |  | | | | | Escriba Aquí              | | | | |  |  | <-- TextInputEditText (id: etAnswer)
+|  |  | | | | +---------------------------+ | | | |  |  |
+|  |  | | | +-------------------------------| | | |  |  |
+|  |  | | +-----------------------------------+ | |  |  | 
+|  |  | | +-----------------------------------+ | |  |  | <-- MaterialCardView (id: cardViewSubQuestions,cornerRadius 12dp)
+|  |  | | | +-------------------------------+ | | |  |  | <-- LinearLayout (vertical)
+|  |  | | | | b) ¿CUÁL ES LA OCUPACIÓN 2?   | | | |  |  | <-- TextView (id: tvQuestionSubTitle, bold,TextSize:14sp) 
+|  |  | | | |                               | | | |  |  | <-- TextView (id: tvSubQuestionSubTitle,TextSize:14sp,visibility:gone) 
+|  |  | | | | +---------------------------+ | | | |  |  | <-- TextInputLayout (OutlinedBox)
+|  |  | | | | | Escriba Aquí              | | | | |  |  | <-- TextInputEditText (id: etAnswer)
+|  |  | | | | +---------------------------+ | | | |  |  |
+|  |  | | | +-------------------------------| | | |  |  |
+|  |  | | +-----------------------------------+ | |  |  |
+|  |  | |                                       | |  |  |             
+|  |  | +---------------------------------------+ |  |  |
+|  |  +-------------------------------------------+  |  |
+|  +-------------------------------------------------+  |
+|                                                       | <-- MaterialCardView (cornerRadius 12dp,visibility:gone)
 +-------------------------------------------------------+
 
 +-------------------------------------------------------+ <-- LinearLayout (vertical, padding 4dp)
