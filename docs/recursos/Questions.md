@@ -33,6 +33,8 @@
 ## Componente Subpregunta. 
 
 ### EditText (Abierta).
+<!-- 400A(3),Fecha400,416,418(2,3,4,5,10,6,7,11,8),
+     505A,505B,506,512(2),513(1,2,3,4,5,6,7,8),513A1,513A2,516,517(2),518,520,536,543,545F,551,554,559-A*,559-B*,559-D*,559-F*(Total,Miembros), -->
 ```text
 +-------------------------------------------------------+ <-- MaterialCardView (cornerRadius 12dp)
 |  +-------------------------------------------------+  | <-- LinearLayout (vertical u horizontal)
@@ -44,8 +46,133 @@
 |  +-------------------------------------------------+  |
 +-------------------------------------------------------+
 ```
-### CheckBox (Cerrada-Multiple).
+### EditText Activo/Inactivo por CheckBox.
+<!-- 524(A,B,C,D,E),530,538(A,B,C,D,E),541,558B(Año) -->
+```text
 
++-------------------------------------------------------+ <-- MaterialCardView (cornerRadius 12dp)
+|  +-------------------------------------------------+  | <-- LinearLayout (vertical u horizontal)
+|  |   Título Subpregunta                            |  | <-- TextView (id: tvQuestionSubTitle, bold,TextSize:14sp)
+|  |   Subtítulo Subpregunta                         |  | <-- TextView (id: tvSubQuestionSubTitle,TextSize:14sp)
+|  |  +-------------------------------------------+  |  | <-- LinearLayout (vertical u horizontal)
+|  |  |  +-------------------------------------+  |  |  | <-- TextInputLayout (OutlinedBox)
+|  |  |  | Escriba Aquí                        |  |  |  | <-- TextInputEditText 
+|  |  |  +-------------------------------------+  |  |  |
+|  |  |  [ ] Opción                               |  |  | <-- MaterialCheckBox (id: cbOption)
+|  |  +-------------------------------------------+  |  |
+|  +-------------------------------------------------+  |
++-------------------------------------------------------+
+```
+
+### EditText con CheckBox.
+<!-- 558H(10,11,12) -->
+```text
+
++-------------------------------------------------------+ <-- MaterialCardView (cornerRadius 12dp)
+|  +-------------------------------------------------+  | <-- LinearLayout (vertical u horizontal)
+|  |   Título Subpregunta                            |  | <-- TextView (id: tvQuestionSubTitle, bold,TextSize:14sp)
+|  |   Subtítulo Subpregunta                         |  | <-- TextView (id: tvSubQuestionSubTitle,TextSize:14sp)
+|  |  +-------------------------------------------+  |  | <-- LinearLayout (vertical u horizontal)
+|  |  |  +-------------------------------------+  |  |  | <-- TextInputLayout (OutlinedBox)
+|  |  |  | Escriba Aquí                        |  |  |  | <-- TextInputEditText 
+|  |  |  +-------------------------------------+  |  |  |
+|  |  |  [ ] Opción 1                          |  |  | <-- MaterialCheckBox (id: cbOption1)
+|  |  |  [ ] Opción 2                          |  |  | <-- MaterialCheckBox (id: cbOption2)
+|  |  |  [ ] Opción 3                          |  |  | <-- MaterialCheckBox (id: cbOption3)
+|  |  +-------------------------------------------+  |  |
+|  +-------------------------------------------------+  |
++-------------------------------------------------------+
+```
+### EditText Inactivo por RadioGroup.
+<!-- 511B -->
+```text
+
++-------------------------------------------------------+ <-- MaterialCardView (cornerRadius 12dp)
+|  +-------------------------------------------------+  | <-- LinearLayout (vertical u horizontal)
+|  |   Título Subpregunta                            |  | <-- TextView (id: tvQuestionSubTitle, bold,TextSize:14sp)
+|  |   Subtítulo Subpregunta                         |  | <-- TextView (id: tvSubQuestionSubTitle,TextSize:14sp)
+|  |  +-------------------------------------------+  |  | <-- LinearLayout (vertical u horizontal)
+|  |  |  +-------------------------------------+  |  |  | <-- TextInputLayout (OutlinedBox)
+|  |  |  |     Inactiva por Opción 1,2,3       |  |  |  | <-- TextInputEditText 
+|  |  |  +-------------------------------------+  |  |  |
+|  |  |  +-------------------------------------+  |  |  | <-- RadioGroup(orientation:vertical u horizontal)
+|  |  |  | (•) Opción 1                        |  |  |  | <-- MaterialRadioButton
+|  |  |  | ( ) Opción 2                        |  |  |  | <-- MaterialRadioButton
+|  |  |  | ( ) Opción 3                        |  |  |  | <-- MaterialRadioButton
+|  |  |  +-------------------------------------+  |  |  |
+|  |  +-------------------------------------------+  |  |
+|  +-------------------------------------------------+  |
++-------------------------------------------------------+
+```
+
+### EditText Inicial Activo/Inactivo por RadioGroup.
+<!--414(5,12),419(8),504(11),515(11),556*(9)  -->
+```text
+
++-------------------------------------------------------+ <-- MaterialCardView (cornerRadius 12dp)
+|  +-------------------------------------------------+  | <-- LinearLayout (vertical u horizontal)
+|  |   Título Subpregunta                            |  | <-- TextView (id: tvQuestionSubTitle, bold,TextSize:14sp)
+|  |   Subtítulo Subpregunta                         |  | <-- TextView (id: tvSubQuestionSubTitle,TextSize:14sp)
+|  |  +-------------------------------------------+  |  | <-- LinearLayout (vertical u horizontal)
+|  |  |  +-------------------------------------+  |  |  | <-- TextInputLayout (OutlinedBox)
+|  |  |  | Opc.1(Activa)/Opc.2 (Inactivo)      |  |  |  | <-- TextInputEditText 
+|  |  |  +-------------------------------------+  |  |  |
+|  |  |  +-------------------------------------+  |  |  | <-- RadioGroup(orientation:vertical u horizontal)
+|  |  |  | (•) Opción 1                        |  |  |  | <-- MaterialRadioButton
+|  |  |  | ( ) Opción 2                        |  |  |  | <-- MaterialRadioButton
+|  |  |  +-------------------------------------+  |  |  |
+|  |  +-------------------------------------------+  |  |
+|  +-------------------------------------------------+  |
++-------------------------------------------------------+
+```
+
+### EditText Final Activo/Inactivo por RadioGroup.
+<!-- 544(1,2,3,4,5,6,7),558(1,2,3,4,5,6)  -->
+```text
+
++-------------------------------------------------------+ <-- MaterialCardView (cornerRadius 12dp)
+|  +-------------------------------------------------+  | <-- LinearLayout (vertical u horizontal)
+|  |   Título Subpregunta                            |  | <-- TextView (id: tvQuestionSubTitle, bold,TextSize:14sp)
+|  |   Subtítulo Subpregunta                         |  | <-- TextView (id: tvSubQuestionSubTitle,TextSize:14sp)
+|  |  +-------------------------------------------+  |  | <-- LinearLayout (vertical u horizontal)
+|  |  |  +-------------------------------------+  |  |  | <-- RadioGroup(orientation:vertical u horizontal)
+|  |  |  | (•) Opción 1                        |  |  |  | <-- MaterialRadioButton
+|  |  |  | ( ) Opción 2                        |  |  |  | <-- MaterialRadioButton
+|  |  |  +-------------------------------------+  |  |  |
+|  |  |  +-------------------------------------+  |  |  | <-- TextInputLayout (OutlinedBox)
+|  |  |  | Opc.1(Activa)/Opc.2 (Inactivo)      |  |  |  | <-- TextInputEditText 
+|  |  |  +-------------------------------------+  |  |  |
+|  |  +-------------------------------------------+  |  |
+|  +-------------------------------------------------+  |
++-------------------------------------------------------+
+```
+
+### EditText Especifique y valor Activo/Inactivo por RadioGroup.
+<!--544(8),558(7)  -->
+```text
+
++-------------------------------------------------------+ <-- MaterialCardView (cornerRadius 12dp)
+|  +-------------------------------------------------+  | <-- LinearLayout (vertical u horizontal)
+|  |   Título Subpregunta                            |  | <-- TextView (id: tvQuestionSubTitle, bold,TextSize:14sp)
+|  |   Subtítulo Subpregunta                         |  | <-- TextView (id: tvSubQuestionSubTitle,TextSize:14sp)
+|  |  +-------------------------------------------+  |  | <-- LinearLayout (vertical u horizontal)
+|  |  |  +-------------------------------------+  |  |  | <-- TextInputLayout (OutlinedBox)
+|  |  |  | Opc.1(Activa)/Opc.2 (Inactivo)      |  |  |  | <-- TextInputEditText 
+|  |  |  +-------------------------------------+  |  |  |
+|  |  |  +-------------------------------------+  |  |  | <-- RadioGroup(orientation:vertical u horizontal)
+|  |  |  | (•) Opción 1                        |  |  |  | <-- MaterialRadioButton
+|  |  |  | ( ) Opción 2                        |  |  |  | <-- MaterialRadioButton
+|  |  |  +-------------------------------------+  |  |  |
+|  |  |  +-------------------------------------+  |  |  | <-- TextInputLayout (OutlinedBox)
+|  |  |  | Opc.1(Activa)/Opc.2 (Inactivo)      |  |  |  | <-- TextInputEditText 
+|  |  |  +-------------------------------------+  |  |  |
+|  |  +-------------------------------------------+  |  |
+|  +-------------------------------------------------+  |
++-------------------------------------------------------+
+```
+
+### CheckBox (Cerrada-Multiple).
+<!--558B(1),558E1,558G  -->
 ```text
 
 +------------------------------------------------------+ <-- MaterialCardView (cornerRadius 12dp)
@@ -62,7 +189,7 @@
 ```
 
 ### CheckBox activado con especifique posterior.
-
+<!-- P300A1,314B,314B1,316A,403,404,409,415,511,537,550,558H(1,2,3,4,5,6,7,8,9) -->
 ```text
 
 +------------------------------------------------------+ <-- MaterialCardView (cornerRadius 12dp)
@@ -84,77 +211,33 @@
 +-------------------------------------------------------+
 ```
 
-### CheckBox desactivado con especifique anterior.
-
-```text
-
-+------------------------------------------------------+ <-- MaterialCardView (cornerRadius 12dp)
-|  +-------------------------------------------------+  | <-- LinearLayout (vertical u horizontal)
-|  |   Título Subpregunta                            |  | <-- TextView (id: tvQuestionSubTitle, bold,TextSize:14sp)
-|  |   Subtítulo Subpregunta                         |  | <-- TextView (id: tvSubQuestionSubTitle,TextSize:14sp)
-|  |  +-------------------------------------------+  |  | 
-|  |  |      +--------------------------+         |  |  | <-- TextInputLayout (OutlinedBox)
-|  |  |      | especifique opción 1     |         |  |  | <-- TextInputEditText 
-|  |  |      +--------------------------+         |  |  |
-|  |  |  [ ] Opción 1 (seleccionada)              |  |  | <-- MaterialCheckBox (id: cbOption3)
-|  |  +-------------------------------------------+  |  |
-|  +-------------------------------------------------+  |
-+-------------------------------------------------------+
-```
-
-### CheckBox desactivado con EditText y Spinner anterior.(completar 529)
-
-```text
-
-+------------------------------------------------------+ <-- MaterialCardView (cornerRadius 12dp)
-|  +-------------------------------------------------+  | <-- LinearLayout (vertical u horizontal)
-|  |   Título Subpregunta                            |  | <-- TextView (id: tvQuestionSubTitle, bold,TextSize:14sp)
-|  |   Subtítulo Subpregunta                         |  | <-- TextView (id: tvSubQuestionSubTitle,TextSize:14sp)
-|  |  +-------------------------------------------+  |  | 
-|  |  |      +--------------------------+         |  |  | <-- TextInputLayout (OutlinedBox)
-|  |  |      | especifique opción 1     |         |  |  | <-- TextInputEditText 
-|  |  |      +--------------------------+         |  |  |
-|  |  |  [ ] Opción 1 (seleccionada)              |  |  | <-- MaterialCheckBox (id: cbOption3)
-|  |  +-------------------------------------------+  |  |
-|  +-------------------------------------------------+  |
-+-------------------------------------------------------+
-```
-
-### Spinner (Cerrada Unica).
-
+### CheckBox con anexo por opcion
+<!-- 402 -->
 ```text
 
 +-------------------------------------------------------+ <-- MaterialCardView (cornerRadius 12dp)
 |  +-------------------------------------------------+  | <-- LinearLayout (vertical u horizontal)
 |  |   Título Subpregunta                            |  | <-- TextView (id: tvQuestionSubTitle, bold,TextSize:14sp)
 |  |   Subtítulo Subpregunta                         |  | <-- TextView (id: tvSubQuestionSubTitle,TextSize:14sp)
-|  |  +-------------------------------------------+  |  | <-- TextInputLayout (ExposedDropdownMenu)
-|  |  |  --Seleccione Opción--                  ▼ |  |  | <-- AutoCompleteTextView / Spinner (id: spOptions)
-|  |  +-------------------------------------------+  |  |
-|  +-------------------------------------------------+  |
-+-------------------------------------------------------+
-```
-
-### Spinner con Especifique.
-
-```text
-
-+-------------------------------------------------------+ <-- MaterialCardView (cornerRadius 12dp)
-|  +-------------------------------------------------+  | <-- LinearLayout (vertical u horizontal)
-|  |   Título Subpregunta                            |  | <-- TextView (id: tvQuestionSubTitle, bold,TextSize:14sp)
-|  |   Subtítulo Subpregunta                         |  | <-- TextView (id: tvSubQuestionSubTitle,TextSize:14sp)
-|  |  +-------------------------------------------+  |  | <-- TextInputLayout (ExposedDropdownMenu)
-|  |  |  -- Opción 3 --                         ▼ |  |  | <-- AutoCompleteTextView / Spinner (id: spOptions)
-|  |  +-------------------------------------------+  |  |
-|  |  +-------------------------------------------+  |  | <-- TextInputLayout (OutlinedBox)
-|  |  | especifique opción 3                      |  |  | <-- TextInputEditText
+|  |  +-------------------------------------------+  |  | 
+|  |  |                     +------------+        |  |  | <-- MaterialCheckBox/TextInputLayout (OutlinedBox)
+|  |  |  [ ] Opción 1       |   Anexo1   |        |  |  | <-- TextInputEditText 
+|  |  |                     +------------+        |  |  |
+|  |  |                     +------------+        |  |  | <-- MaterialCheckBox/TextInputLayout (OutlinedBox)
+|  |  |  [x] Opción 2       |   Anexo2   |        |  |  | <-- TextInputEditText 
+|  |  |                     +------------+        |  |  |
+|  |  |                     +------------+        |  |  | <-- MaterialCheckBox/TextInputLayout (OutlinedBox)
+|  |  |  [ ] Opción 3       |   Anexo3   |        |  |  | <-- TextInputEditText 
+|  |  |                     +------------+        |  |  |
 |  |  +-------------------------------------------+  |  |
 |  +-------------------------------------------------+  |
 +-------------------------------------------------------+
 ```
 
 ### RadioGroup (Cerrada Unica).
-
+<!-- 303,306,307,308B(5),310-B1,312(2),314A,314D,316(9),316B,316C(8),
+     401C,401F,401G,401H1(7),401,413B(1,2),413C(1,2),413D(1,2),413E(1,2),414(1,10,11,14,15),419(1,2,3,4,5,6,7),419B(1,2,3,4,5,6,7,8),
+     501A,502,503,504(1,2,3,4,5,6,7,8,9,10,12),504B1,504C,506A,507,508,509,509A,510A1,510B,511A1,512(1),514,515(1,2,4,5,6,7,8,9,10,12),517,517B1,517C,517D(1),519,520A,521,521A,521C,523,528,535,539,542,545,547,548,548A,549,552,556*(1,2,3,4,5,6,7,8),558D2,559*(1,2,3),559-C*,559-E*-->
 ```text
 
 +-------------------------------------------------------+ <-- MaterialCardView (cornerRadius 12dp)
@@ -170,8 +253,10 @@
 +-------------------------------------------------------+
 ```
 
-### RadioGroup con Especifique.
-
+### RadioGroup con Especifique.(UNA OPCION PueDE ABRIR UN DIALOGO)
+<!-- 305,316(3)316C(1),
+     417,
+     504A1,510,511A,517A,520A,521D,546,555,558A,558C1,558F1_A,558F1_B-->
 ```text
 
 +-------------------------------------------------------+ <-- MaterialCardView (cornerRadius 12dp)
@@ -183,26 +268,262 @@
 |  |  |  ( ) Opción 2                             |  |  | <-- MaterialRadioButton
 |  |  |  (•) Opción 3                             |  |  | <-- MaterialRadioButton
 |  |  |      +--------------------------+         |  |  | <-- TextInputLayout (OutlinedBox)
-|  |  |      | especifique opción 3     |         |  |  | <-- TextInputEditText 
+|  |  |      | Especifique Opción 3     |         |  |  | <-- TextInputEditText 
 |  |  |      +--------------------------+         |  |  |
-|  |  |  ( ) Opción 4                             |  |  | <-- MaterialRadioButton
+|  |  |  (•) Opción 4                             |  |  | <-- MaterialRadioButton
+|  |  |      +--------------------------+         |  |  | <-- TextInputLayout (OutlinedBox)
+|  |  |      | Especifique Opción 4     |         |  |  | <-- TextInputEditText 
+|  |  |      +--------------------------+         |  |  |
 |  |  +-------------------------------------------+  |  |
 |  +-------------------------------------------------+  |
 +-------------------------------------------------------+
 ```
-### RadioGroup desactivado con EditText.
 
+### Spinner (Cerrada Unica).
+<!-- 301(4),304(4),308(4),558B(Mes) -->
 ```text
 
 +-------------------------------------------------------+ <-- MaterialCardView (cornerRadius 12dp)
 |  +-------------------------------------------------+  | <-- LinearLayout (vertical u horizontal)
 |  |   Título Subpregunta                            |  | <-- TextView (id: tvQuestionSubTitle, bold,TextSize:14sp)
 |  |   Subtítulo Subpregunta                         |  | <-- TextView (id: tvSubQuestionSubTitle,TextSize:14sp)
+|  |  +-------------------------------------------+  |  | <-- TextInputLayout (ExposedDropdownMenu)
+|  |  |  --Seleccione Opción--                  ▼ |  |  | <-- AutoCompleteTextView / Spinner (id: spOptions)
+|  |  +-------------------------------------------+  |  |
+|  +-------------------------------------------------+  |
++-------------------------------------------------------+
+```
+
+### Spinner con Especifique.
+<!-- 559-B* -->
+```text
+
++-------------------------------------------------------+ <-- MaterialCardView (cornerRadius 12dp)
+|  +-------------------------------------------------+  | <-- LinearLayout (vertical u horizontal)
+|  |   Título Subpregunta                            |  | <-- TextView (id: tvQuestionSubTitle, bold,TextSize:14sp)
+|  |   Subtítulo Subpregunta                         |  | <-- TextView (id: tvSubQuestionSubTitle,TextSize:14sp)
+|  |  +-------------------------------------------+  |  | <-- TextInputLayout (ExposedDropdownMenu)
+|  |  |  -- Opción 3 --                         ▼ |  |  | <-- AutoCompleteTextView / Spinner (id: spOptions)
+|  |  +-------------------------------------------+  |  |
+|  |  +-------------------------------------------+  |  | <-- TextInputLayout (OutlinedBox)
+|  |  | especifique opción 3                      |  |  | <-- TextInputEditText
+|  |  +-------------------------------------------+  |  |
+|  +-------------------------------------------------+  |
++-------------------------------------------------------+
+```
+### Spinner y Editext activos/inactivos por checkBox
+<!-- 529 (1,2,3,4,5), 540(1,2,3,4,5) -->
+```text
+
++------------------------------------------------------+ <-- MaterialCardView (cornerRadius 12dp)
+|  +-------------------------------------------------+  | <-- LinearLayout (vertical u horizontal)
+|  |   Título Subpregunta                            |  | <-- TextView (id: tvQuestionSubTitle, bold,TextSize:14sp)
+|  |   Subtítulo Subpregunta                         |  | <-- TextView (id: tvSubQuestionSubTitle,TextSize:14sp)
+|  |  +-------------------------------------------+  |  | 
+|  |  |  +------------------------+ +----------+  |  |  | <-- TextInputLayout (OutlinedBox)
+|  |  |  |--Seleccione Opción-- ▼ | | Escriba..|  |  |  | <-- TextInputEditText 
+|  |  |  +------------------------+ +----------+  |  |  |
+|  |  |  [ ] Opción 1                             |  |  | <-- MaterialCheckBox (id: cbOption1)
+|  |  +-------------------------------------------+  |  |
+|  +-------------------------------------------------+  |
++-------------------------------------------------------+
+```
+
+### Especifique,Spinner y Editext activos/inactivos por checkBox
+<!-- 529 (6), 540(6) -->
+```text
+
++------------------------------------------------------+ <-- MaterialCardView (cornerRadius 12dp)
+|  +-------------------------------------------------+  | <-- LinearLayout (vertical u horizontal)
+|  |   Título Subpregunta                            |  | <-- TextView (id: tvQuestionSubTitle, bold,TextSize:14sp)
+|  |   Subtítulo Subpregunta                         |  | <-- TextView (id: tvSubQuestionSubTitle,TextSize:14sp)
+|  |  +-------------------------------------------+  |  | 
+|  |  |  +-------------------------------------+  |  |  | <-- TextInputLayout (OutlinedBox)
+|  |  |  | Especifique....                     |  |  |  | <-- TextInputEditText 
+|  |  |  +-------------------------------------+  |  |  |
+|  |  |  +------------------------+ +----------+  |  |  | <-- TextInputLayout (OutlinedBox)
+|  |  |  |--Seleccione Opción-- ▼ | | Escriba..|  |  |  | <-- TextInputEditText 
+|  |  |  +------------------------+ +----------+  |  |  |
+|  |  |  [ ] Opción 1                             |  |  | <-- MaterialCheckBox (id: cbOption1)
+|  |  +-------------------------------------------+  |  |
+|  +-------------------------------------------------+  |
++-------------------------------------------------------+
+```
+### Radiogroup  con Spinner y Editext activos/inactivos.
+<!-- 557 (1,2,3,4,5,6,7) -->
+```text
+
++-------------------------------------------------------+ <-- MaterialCardView (cornerRadius 12dp)
+|  +-------------------------------------------------+  | <-- LinearLayout (vertical u horizontal)
+|  |   Título Subpregunta                            |  | <-- TextView (id: tvQuestionSubTitle, bold,TextSize:14sp)
+|  |   Subtítulo Subpregunta                         |  | <-- TextView (id: tvSubQuestionSubTitle,TextSize:14sp)
+|  |  +-------------------------------------------+  |  | 
+|  |  |  +-------------------------------------+  |  |  | <-- RadioGroup(orientation:vertical u horizontal)
+|  |  |  | (•) Opción 1                        |  |  |  | <-- MaterialRadioButton
+|  |  |  | ( ) Opción 2                        |  |  |  | <-- MaterialRadioButton
+|  |  |  +-------------------------------------+  |  |  |
+|  |  |  +------------------------+ +----------+  |  |  | <-- TextInputLayout (OutlinedBox)
+|  |  |  |--Seleccione Opción-- ▼ | | Escriba..|  |  |  | <-- TextInputEditText 
+|  |  |  +------------------------+ +----------+  |  |  |
+|  |  +-------------------------------------------+  |  |
+|  +-------------------------------------------------+  |
++-------------------------------------------------------+
+```
+
+### Especifique con Radiogroup  con Spinner y Editext activos/inactivos.
+<!-- 557 (8) -->
+```text
+
++------------------------------------------------------+ <-- MaterialCardView (cornerRadius 12dp)
+|  +-------------------------------------------------+  | <-- LinearLayout (vertical u horizontal)
+|  |   Título Subpregunta                            |  | <-- TextView (id: tvQuestionSubTitle, bold,TextSize:14sp)
+|  |   Subtítulo Subpregunta                         |  | <-- TextView (id: tvSubQuestionSubTitle,TextSize:14sp)
+|  |  +-------------------------------------------+  |  | 
+|  |  |  +-------------------------------------+  |  |  | <-- TextInputLayout (OutlinedBox)
+|  |  |  | Especifique....                     |  |  |  | <-- TextInputEditText 
+|  |  |  +-------------------------------------+  |  |  |
+|  |  |  +-------------------------------------+  |  | <-- RadioGroup(orientation:vertical u horizontal)
+|  |  |  | (•) Opción 1                        |  |  |  | <-- MaterialRadioButton
+|  |  |  | ( ) Opción 2                        |  |  |  | <-- MaterialRadioButton
+|  |  |  +-------------------------------------+  |  |  |
+|  |  |  +------------------------+ +----------+  |  |  | <-- TextInputLayout (OutlinedBox)
+|  |  |  |--Seleccione Opción-- ▼ | | Escriba..|  |  |  | <-- TextInputEditText 
+|  |  |  +------------------------+ +----------+  |  |  |
+|  |  +-------------------------------------------+  |  |
+|  +-------------------------------------------------+  |
++-------------------------------------------------------+
+```
+
+### Buscador con RadioGroup Bloqueador.
+<!-- P308C,420 -->
+```text
+
++-------------------------------------------------------+ <-- MaterialCardView (cornerRadius 12dp)
+|  +-------------------------------------------------+  | <-- LinearLayout (vertical u horizontal)
+|  |   Título Subpregunta                            |  | <-- TextView (id: tvQuestionSubTitle, bold,TextSize:14sp)
+|  |   Subtítulo Subpregunta                         |  | <-- TextView (id: tvSubQuestionSubTitle,TextSize:14sp)
+|  |  +-------------------------------------------+  |  | <-- TextInputLayout (OutlinedBox)
+|  |  |         Escriba nombre de .....           |  |  | <-- TextInputEditText 
+|  |  +-------------------------------------------+  |  |
+|  |                codigo: 411016                   |  | <-- TextView (id: tvTitleCode,TextSize:14sp)/TextView (id: tvCode,TextSize:14sp)
+|  |             +------------------+                |  | <-- MaterialButton
+|  |             |      Buscar      |                |  | 
+|  |             +------------------+                |  |
 |  |  +-------------------------------------------+  |  | <-- RadioGroup(orientation:vertical u horizontal)
-|  |  |      +----------------------------+       |  |  | <-- TextInputLayout (OutlinedBox)
-|  |  |      | Bloqueado por opción 1,2,3 |       |  |  | <-- TextInputEditText 
-|  |  |      +----------------------------+       |  |  |
-|  |  |  (•) Opción 1                             |  |  | <-- MaterialRadioButton
+|  |  |  ( ) Opción 1                             |  |  | <-- MaterialRadioButton
+|  |  |  ( ) Opción 2                             |  |  | <-- MaterialRadioButton
+|  |  |  ( ) Opción 3                             |  |  | <-- MaterialRadioButton
+|  |  +-------------------------------------------+  |  |
+|  +-------------------------------------------------+  |
++-------------------------------------------------------+
+```
+
+### Buscador con checkbox Bloqueador.
+<!-- P301B -->
+```text
+
++-------------------------------------------------------+ <-- MaterialCardView (cornerRadius 12dp)
+|  +-------------------------------------------------+  | <-- LinearLayout (vertical u horizontal)
+|  |   Título Subpregunta                            |  | <-- TextView (id: tvQuestionSubTitle, bold,TextSize:14sp)
+|  |   Subtítulo Subpregunta                         |  | <-- TextView (id: tvSubQuestionSubTitle,TextSize:14sp)
+|  |  +-------------------------------------------+  |  | <-- TextInputLayout (OutlinedBox)
+|  |  |         Escriba nombre de .....           |  |  | <-- TextInputEditText 
+|  |  +-------------------------------------------+  |  |
+|  |                codigo: 411016                   |  | <-- TextView (id: tvTitleCode,TextSize:14sp)/TextView (id: tvCode,TextSize:14sp)
+|  |             +------------------+                |  | <-- MaterialButton
+|  |             |      Buscar      |                |  | 
+|  |             +------------------+                |  |
+|  |  +-------------------------------------------+  |  | <-- TextInputLayout (ExposedDropdownMenu)
+|  |  |         -- Seleccione Opción  --        ▼ |  |  | <-- AutoCompleteTextView / Spinner (id: spOptions)
+|  |  +-------------------------------------------+  |  |
+|  |  +-------------------------------------------+  |  | 
+|  |  |  [ ] Opción 1                             |  |  | <-- MaterialCheckBox (id: cbOption1)
+|  |  |  [ ] Opción 2                             |  |  | <-- MaterialCheckBox (id: cbOption2)
+|  |  |  [ ] Opción 3                             |  |  | <-- MaterialCheckBox (id: cbOption3)
+|  |  +-------------------------------------------+  |  |
+|  +-------------------------------------------------+  |
++-------------------------------------------------------+
+```
+### Checkbox bloqueador con buscador.
+<!-- P308C -->
+```text
+
++-------------------------------------------------------+ <-- MaterialCardView (cornerRadius 12dp)
+|  +-------------------------------------------------+  | <-- LinearLayout (vertical u horizontal)
+|  |   Título Subpregunta                            |  | <-- TextView (id: tvQuestionSubTitle, bold,TextSize:14sp)
+|  |   Subtítulo Subpregunta                         |  | <-- TextView (id: tvSubQuestionSubTitle,TextSize:14sp)
+|  |  +-------------------------------------------+  |  | <-- TextInputLayout (OutlinedBox)
+|  |  |         [ ] Opción 1                      |  |  | <-- TextInputEditText 
+|  |  +-------------------------------------------+  |  |
+|  |                codigo: 411016                   |  | <-- TextView (id: tvTitleCode,TextSize:14sp)/TextView (id: tvCode,TextSize:14sp)
+|  |             +------------------+                |  | <-- MaterialButton
+|  |             |      Buscar      |                |  | 
+|  |             +------------------+                |  |
+|  +-------------------------------------------------+  |
++-------------------------------------------------------+
+```
+
+### Buscador.
+<!-- 401G,558D2 -->
+```text
+
++-------------------------------------------------------+ <-- MaterialCardView (cornerRadius 12dp)
+|  +-------------------------------------------------+  | <-- LinearLayout (vertical u horizontal)
+|  |   Título Subpregunta                            |  | <-- TextView (id: tvQuestionSubTitle, bold,TextSize:14sp)
+|  |   Subtítulo Subpregunta                         |  | <-- TextView (id: tvSubQuestionSubTitle,TextSize:14sp)
+|  |                codigo: 411016                   |  | <-- TextView (id: tvTitleCode,TextSize:14sp)/TextView (id: tvCode,TextSize:14sp)
+|  |             +------------------+                |  | <-- MaterialButton
+|  |             |      Buscar      |                |  | 
+|  |             +------------------+                |  |
+|  +-------------------------------------------------+  |
++-------------------------------------------------------+
+```
+
+### Button Items .
+<!-- 401 -->
+```text
+
++-------------------------------------------------------+ <-- MaterialCardView (cornerRadius 12dp)
+|               +------------------+                    | <-- MaterialButton
+|               |      Items       |                    |   
+|               +------------------+                    |  
++-------------------------------------------------------+
+```
+
+### Button Anexo .
+<!-- 314B,401,558(2) -->
+```text
+
++-------------------------------------------------------+ <-- MaterialCardView (cornerRadius 12dp)
+|               +------------------+                    | <-- MaterialButton
+|               |      Anexo       |                    |   
+|               +------------------+                    |  
++-------------------------------------------------------+
+```
+### Button Observación .
+<!-- 558D2 -->
+```text
+
++-------------------------------------------------------+ <-- MaterialCardView (cornerRadius 12dp)
+|               +------------------+                    | <-- MaterialButton
+|               |   Observacion    |                    |   
+|               +------------------+                    |  
++-------------------------------------------------------+
+```
+
+### Anexo con RadioGroup.
+<!-- 310A,311(9),312(2),414(2,3,4,6,7,8,9,13A),420 -->
+```text
+
++-------------------------------------------------------+ <-- MaterialCardView (cornerRadius 12dp)
+|  +-------------------------------------------------+  | <-- LinearLayout (vertical u horizontal)
+|  |   Título Subpregunta                            |  | <-- TextView (id: tvQuestionSubTitle, bold,TextSize:14sp)
+|  |   Subtítulo Subpregunta                         |  | <-- TextView (id: tvSubQuestionSubTitle,TextSize:14sp)
+|  |             +------------------+                |  | <-- MaterialButton
+|  |             |      Anexo       |                |  | 
+|  |             +------------------+                |  |
+|  |  +-------------------------------------------+  |  | <-- RadioGroup(orientation:vertical u horizontal)
+|  |  |  ( ) Opción 1                             |  |  | <-- MaterialRadioButton
 |  |  |  ( ) Opción 2                             |  |  | <-- MaterialRadioButton
 |  |  |  ( ) Opción 3                             |  |  | <-- MaterialRadioButton
 |  |  +-------------------------------------------+  |  |
@@ -229,7 +550,10 @@
 * En los componenetes de subpregunta Radiogroup y CheckBox el orden de las opciones no es secuencial sino que puede ser arbitrario.ya que la opcion 1 puede estar en orden 3 (opcion 2, opcion 3,opcion 1)
 * los componentes deberan ser mantenibles o escalables ya que pueden cambiar en el tiempo.peude agregarse nuevos componentes entre componentes ya establecidos, se puede eliminar,agregar o cambiar el orden de los opciones, cambiar equitiquetas, ocultar componentes.
 
-
+* Cambiar el orden de views dentro del componente.
+* intercatuar entre componentes de una pregunta, ya que un check puede ocultar otro componente.
+* quitar propiedades de cardview para que nos evea dos pregunta en una.
+* FALTA ANALIZAR EL COMPONENTE PARA 559-4  
 
 ### Ejemplo de como debe visualizarse preguntas y subpreguntas en una sección :
 * Se visualiza las sección Actividades con 2 preguntas 501A y 502.
