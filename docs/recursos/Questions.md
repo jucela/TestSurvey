@@ -33,8 +33,11 @@
 ## Componente Subpregunta. 
 
 ### EditText (Abierta).
-<!-- 400A(3),Fecha400,416,418(2,3,4,5,10,6,7,11,8),419B*
-     505A,505B,506,512(2),513(1,2,3,4,5,6,7,8),513A1,513A2,516,517(2),518,520,536,543,545F,551,554,559A*,559B*,559D*,559F1*(Total),559F2*(Miembros),560A*,560D*,560F1*(Total),560F1*(Mienbros) -->
+* El EditText debera permitir habilitar el teclado en dos tipos.
+* tipo 1: numeros y decimales.
+* tipo 2: numeros y texto.
+<!-- 400A(3),Fecha400,416,418(2,3,4,5,10,6,7,11,8),
+     505A,505B,506,512(2),513(1,2,3,4,5,6,7,8),513A1,513A2,516,517(2),518,520,536,543,545F,551,554,558B(Año),559-A*,559-B*,559-D*,559-F*(Total,Miembros), -->
 ```text
 +-------------------------------------------------------+ <-- MaterialCardView (cornerRadius 12dp)
 |  +-------------------------------------------------+  | <-- LinearLayout (vertical u horizontal)
@@ -46,8 +49,13 @@
 |  +-------------------------------------------------+  |
 +-------------------------------------------------------+
 ```
-### EditText Activo/Inactivo por CheckBox.
-<!-- 524(A,B,C,D,E),530,538(A,B,C,D,E),541,558B(Año) -->
+
+### EditText y CheckBox con Especifique
+   * El EditText superior y los checkBox siempre debera visualizarse.
+   * El EditText superior se bloquerara o desbloqueara de acuerdo a 1 a más las opciones del checkbox.
+   * El EditText especifique iniciara oculto pero debera aparecer si se marca una opcion y ocultarse si se desmarca.
+   * Cada opción checkBox podria tener un EditText especifique debajo de cada opción.   
+<!-- 524(A,B,C,D,E),524(A,B,C,D,E),530,538(A,B,C,D,E),541,558H(10,11,12) -->
 ```text
 
 +-------------------------------------------------------+ <-- MaterialCardView (cornerRadius 12dp)
@@ -58,27 +66,12 @@
 |  |  |  +-------------------------------------+  |  |  | <-- TextInputLayout (OutlinedBox)
 |  |  |  | Escriba Aquí                        |  |  |  | <-- TextInputEditText 
 |  |  |  +-------------------------------------+  |  |  |
-|  |  |  [ ] Opción                               |  |  | <-- MaterialCheckBox (id: cbOption)
-|  |  +-------------------------------------------+  |  |
-|  +-------------------------------------------------+  |
-+-------------------------------------------------------+
-```
-
-### EditText con CheckBox.
-<!-- 558H(10,11,12) -->
-```text
-
-+-------------------------------------------------------+ <-- MaterialCardView (cornerRadius 12dp)
-|  +-------------------------------------------------+  | <-- LinearLayout (vertical u horizontal)
-|  |   Título Subpregunta                            |  | <-- TextView (id: tvQuestionSubTitle, bold,TextSize:14sp)
-|  |   Subtítulo Subpregunta                         |  | <-- TextView (id: tvSubQuestionSubTitle,TextSize:14sp)
-|  |  +-------------------------------------------+  |  | <-- LinearLayout (vertical u horizontal)
-|  |  |  +-------------------------------------+  |  |  | <-- TextInputLayout (OutlinedBox)
-|  |  |  | Escriba Aquí                        |  |  |  | <-- TextInputEditText 
-|  |  |  +-------------------------------------+  |  |  |
-|  |  |  [ ] Opción 1                          |  |  | <-- MaterialCheckBox (id: cbOption1)
-|  |  |  [ ] Opción 2                          |  |  | <-- MaterialCheckBox (id: cbOption2)
-|  |  |  [ ] Opción 3                          |  |  | <-- MaterialCheckBox (id: cbOption3)
+|  |  |  [ ] Opción 1                             |  |  | <-- MaterialCheckBox (id: cbOption1)
+|  |  |  [ ] Opción 2                             |  |  | <-- MaterialCheckBox (id: cbOption2)
+|  |  |      +--------------------------+         |  |  | <-- TextInputLayout (OutlinedBox)
+|  |  |      | especifique opción 2     |         |  |  | <-- TextInputEditText 
+|  |  |      +--------------------------+         |  |  |
+|  |  |  [ ] Opción 3                             |  |  | <-- MaterialCheckBox (id: cbOption3)
 |  |  +-------------------------------------------+  |  |
 |  +-------------------------------------------------+  |
 +-------------------------------------------------------+
@@ -105,47 +98,6 @@
 +-------------------------------------------------------+
 ```
 
-### EditText Inicial Activo/Inactivo por RadioGroup.
-<!-- -->
-```text
-
-+-------------------------------------------------------+ <-- MaterialCardView (cornerRadius 12dp)
-|  +-------------------------------------------------+  | <-- LinearLayout (vertical u horizontal)
-|  |   Título Subpregunta                            |  | <-- TextView (id: tvQuestionSubTitle, bold,TextSize:14sp)
-|  |   Subtítulo Subpregunta                         |  | <-- TextView (id: tvSubQuestionSubTitle,TextSize:14sp)
-|  |  +-------------------------------------------+  |  | <-- LinearLayout (vertical u horizontal)
-|  |  |  +-------------------------------------+  |  |  | <-- TextInputLayout (OutlinedBox)
-|  |  |  | Opc.1(Activa)/Opc.2 (Inactivo)      |  |  |  | <-- TextInputEditText 
-|  |  |  +-------------------------------------+  |  |  |
-|  |  |  +-------------------------------------+  |  |  | <-- RadioGroup(orientation:vertical u horizontal)
-|  |  |  | (•) Opción 1                        |  |  |  | <-- MaterialRadioButton
-|  |  |  | ( ) Opción 2                        |  |  |  | <-- MaterialRadioButton
-|  |  |  +-------------------------------------+  |  |  |
-|  |  +-------------------------------------------+  |  |
-|  +-------------------------------------------------+  |
-+-------------------------------------------------------+
-```
-
-### EditText Final Activo/Inactivo por RadioGroup.
-<!-- 414*(5,12),419*(8),504(11),515(11),544(1,2,3,4,5,6,7),556*(8,9),558(1,2,3,4,5,6),560*(1.7)   -->
-```text
-
-+-------------------------------------------------------+ <-- MaterialCardView (cornerRadius 12dp)
-|  +-------------------------------------------------+  | <-- LinearLayout (vertical u horizontal)
-|  |   Título Subpregunta                            |  | <-- TextView (id: tvQuestionSubTitle, bold,TextSize:14sp)
-|  |   Subtítulo Subpregunta                         |  | <-- TextView (id: tvSubQuestionSubTitle,TextSize:14sp)
-|  |  +-------------------------------------------+  |  | <-- LinearLayout (vertical u horizontal)
-|  |  |  +-------------------------------------+  |  |  | <-- RadioGroup(orientation:vertical u horizontal)
-|  |  |  | (•) Opción 1                        |  |  |  | <-- MaterialRadioButton
-|  |  |  | ( ) Opción 2                        |  |  |  | <-- MaterialRadioButton
-|  |  |  +-------------------------------------+  |  |  |
-|  |  |  +-------------------------------------+  |  |  | <-- TextInputLayout (OutlinedBox)
-|  |  |  | Opc.1(Activa)/Opc.2 (Inactivo)      |  |  |  | <-- TextInputEditText 
-|  |  |  +-------------------------------------+  |  |  |
-|  |  +-------------------------------------------+  |  |
-|  +-------------------------------------------------+  |
-+-------------------------------------------------------+
-```
 
 ### EditText Especifique y valor Activo/Inactivo por RadioGroup.
 <!--544(8),558(7)  -->
@@ -172,7 +124,7 @@
 ```
 
 ### CheckBox (Cerrada-Multiple).
-<!--558B(1),558E1,558G  -->
+<!-- 558B(No Sabe),558E1,558G  -->
 ```text
 
 +------------------------------------------------------+ <-- MaterialCardView (cornerRadius 12dp)
@@ -189,7 +141,7 @@
 ```
 
 ### CheckBox activado con especifique posterior.
-<!-- P300A1,314B,314B1,316A,403,404,409,415*,511,537,550,558H(1,2,3,4,5,6,7,8,9) -->
+<!-- P300A1,314B,314B1,316A,403,404,409,415,511,537,550,558H(1,2,3,4,5,6,7,8,9) -->
 ```text
 
 +------------------------------------------------------+ <-- MaterialCardView (cornerRadius 12dp)
@@ -235,9 +187,9 @@
 ```
 
 ### RadioGroup (Cerrada Unica).
-<!-- 303,306,307,308B(5),310-B1,312(2),314A,314D,316(9),316B,316C(8),
-     401C,401F,401G,401H1(7),401,413B(1,2),413C(1,2),413D(1,2),413E(1,2),414(1,10,11,14,15),419(1,2,3,4,5,6,7),419B(1,2,3,4,5,6,7,8),
-     501A,502,503,504(1,2,3,4,5,6,7,8,9,10,12),504B1,504C,506A,507,508,509,509A,510A1,510B,511A1,512(1),514,515(1,2,4,5,6,7,8,9,10,12),517,517B1,517C,517D(1),519,520A,521,521A,521C,523,528,535,539,542,545,547,548,548A,549,552,556*(1,2,3,4,5,6,7,8),558D2,559*(1,2,3),559(4),559C*,559E*,560*(1.1,1.2,1.3,1.4,1.5,1.6,1.8,2,3,4),560C*,560E*-->
+<!-- 303,#305,306,307,308B(5),310-B1,312(2),314A,314D,316(1,2,3,4,5,6,7,8,12),#316(9,10,11),316B,#316C(10),
+     401C,401F,401G,401H1(7),401,413B(1,2),413C(1,2),413D(1,2),413E(1,2),414(1,10,11,14,15),#417*,419(1,2,3,4,5,6,7),419B(1,2,3,4,5,6,7,8),
+     501A,502,503,504(1,2,3,4,5,6,7,8,9,10,12),504B1,504C,506A,507,508,509,509A,510A1,510B,511A1,512(1),514,515(1,2,4,5,6,7,8,9,10,12),517,517B1,517C,517D(1),519,520A,521,521A,521C,523,528,535,539,542,545,547,548,548A,549,552,556*(1,2,3,4,5,6,7,8),558D2,559*(1,2,3),559-C*,559-E*-->
 ```text
 
 +-------------------------------------------------------+ <-- MaterialCardView (cornerRadius 12dp)
@@ -279,8 +231,33 @@
 +-------------------------------------------------------+
 ```
 
-### Spinner (Cerrada Unica).
-<!-- 301(4),304(4),308(4),558B(Mes),560-A1*, -->
+### RadioGroup con EditText Activo/Inactivo.
+<!-- *414(5,12),*419(8),504(11),515(11),544(1,2,3,4,5,6,7),556*(9),558(1,2,3,4,5,6)  -->
+```text
+
++-------------------------------------------------------+ <-- MaterialCardView (cornerRadius 12dp)
+|  +-------------------------------------------------+  | <-- LinearLayout (vertical u horizontal)
+|  |   Título Subpregunta                            |  | <-- TextView (id: tvQuestionSubTitle, bold,TextSize:14sp)
+|  |   Subtítulo Subpregunta                         |  | <-- TextView (id: tvSubQuestionSubTitle,TextSize:14sp)
+|  |  +-------------------------------------------+  |  | <-- LinearLayout (vertical u horizontal)
+|  |  |  +-------------------------------------+  |  |  | <-- RadioGroup(orientation:vertical u horizontal)
+|  |  |  | (•) Opción 1                        |  |  |  | <-- MaterialRadioButton
+|  |  |  | ( ) Opción 2                        |  |  |  | <-- MaterialRadioButton
+|  |  |  +-------------------------------------+  |  |  |
+|  |  |  +-------------------------------------+  |  |  | <-- TextInputLayout (OutlinedBox)
+|  |  |  | Opc.1(Activa)/Opc.2 (Inactivo)      |  |  |  | <-- TextInputEditText 
+|  |  |  +-------------------------------------+  |  |  |
+|  |  +-------------------------------------------+  |  |
+|  +-------------------------------------------------+  |
++-------------------------------------------------------+
+```
+
+### Spinner (Cerrada Unica) con EditText Especifique.
+* El Spinner mostrara las ocpiones al presionar el triangulo.
+* El spinner se visualizara de 2 formas: Spinner y Spinner con especifique.
+* Forma 1 : siempre aparacera el spinner y el especifique nose visualizara nunca.
+* Forma 2 : El Spinner se visulizara con EditText especifique, este se mostrara bloqueado al iniciar, cuando se seleccione la opcion se habilitara el especifique.No todas las opciones del spinner habilitan el especifique. 
+<!-- 301(4),304(4),308(4),558B(Mes),#559B* -->
 ```text
 
 +-------------------------------------------------------+ <-- MaterialCardView (cornerRadius 12dp)
@@ -290,27 +267,13 @@
 |  |  +-------------------------------------------+  |  | <-- TextInputLayout (ExposedDropdownMenu)
 |  |  |  --Seleccione Opción--                  ▼ |  |  | <-- AutoCompleteTextView / Spinner (id: spOptions)
 |  |  +-------------------------------------------+  |  |
-|  +-------------------------------------------------+  |
-+-------------------------------------------------------+
-```
-
-### Spinner con Especifique.
-<!-- 559-B* -->
-```text
-
-+-------------------------------------------------------+ <-- MaterialCardView (cornerRadius 12dp)
-|  +-------------------------------------------------+  | <-- LinearLayout (vertical u horizontal)
-|  |   Título Subpregunta                            |  | <-- TextView (id: tvQuestionSubTitle, bold,TextSize:14sp)
-|  |   Subtítulo Subpregunta                         |  | <-- TextView (id: tvSubQuestionSubTitle,TextSize:14sp)
-|  |  +-------------------------------------------+  |  | <-- TextInputLayout (ExposedDropdownMenu)
-|  |  |  -- Opción 3 --                         ▼ |  |  | <-- AutoCompleteTextView / Spinner (id: spOptions)
-|  |  +-------------------------------------------+  |  |
 |  |  +-------------------------------------------+  |  | <-- TextInputLayout (OutlinedBox)
 |  |  | especifique opción 3                      |  |  | <-- TextInputEditText
 |  |  +-------------------------------------------+  |  |
 |  +-------------------------------------------------+  |
 +-------------------------------------------------------+
 ```
+
 ### Spinner y Editext activos/inactivos por checkBox
 <!-- 529 (1,2,3,4,5), 540(1,2,3,4,5) -->
 ```text
@@ -320,9 +283,9 @@
 |  |   Título Subpregunta                            |  | <-- TextView (id: tvQuestionSubTitle, bold,TextSize:14sp)
 |  |   Subtítulo Subpregunta                         |  | <-- TextView (id: tvSubQuestionSubTitle,TextSize:14sp)
 |  |  +-------------------------------------------+  |  | 
-|  |  |  +------------------------+ +----------+  |  |  | <-- TextInputLayout (OutlinedBox)
-|  |  |  |--Seleccione Opción-- ▼ | | Escriba..|  |  |  | <-- TextInputEditText 
-|  |  |  +------------------------+ +----------+  |  |  |
+|  |  |  +------------------+ +----------------+  |  |  | <-- TextInputLayout (OutlinedBox)
+|  |  |  |--Sel. Opción-- ▼ | | Escriba..      |  |  |  | <-- TextInputEditText 
+|  |  |  +------------------+ +----------------+  |  |  |
 |  |  |  [ ] Opción 1                             |  |  | <-- MaterialCheckBox (id: cbOption1)
 |  |  +-------------------------------------------+  |  |
 |  +-------------------------------------------------+  |
@@ -480,6 +443,10 @@
 ```
 
 ### Button Items .
+* Al presionar el boton se visualizara un dialog.
+* El dialog tendra un boton(Agregar), un editText y un recyclerview con 2 columnas (codigo,descripción)
+* se escribira en el editText luego se preisonara el boton ingresar y se agregara el texto en el recyclerview, el codigo sera incremental.
+* Cada registro del recyclerview de podra editar o eliminar.
 <!-- 401 -->
 ```text
 
@@ -491,6 +458,9 @@
 ```
 
 ### Button Anexo .
+* Al presionar el boton se visualizara un dialog informativo.
+* El dialog tendra un título en la parte superior , un mensaje informativo y un botón para cerrar el dialog.
+
 <!-- 314B,401,558(2) -->
 ```text
 
@@ -501,6 +471,8 @@
 +-------------------------------------------------------+
 ```
 ### Button Observación .
+* Al presionar el boton se visualizara un dialog de captura de observación.
+* El dialog tendra un título en la parte superior , un Edittext para ingresar texto ,un botón cerrar y boton Guardar.
 <!-- 558D2 -->
 ```text
 
@@ -530,34 +502,7 @@
 |  +-------------------------------------------------+  |
 +-------------------------------------------------------+
 ```
-
-### otros.
-<!-- 559 -->
-```text
-
-+-------------------------------------------------------+ <-- MaterialCardView (cornerRadius 12dp)
-|  +-------------------------------------------------+  | <-- LinearLayout (vertical u horizontal)
-|  |   Título Subpregunta                            |  | <-- TextView (id: tvQuestionSubTitle, bold,TextSize:14sp)
-|  |   Subtítulo Subpregunta                         |  | <-- TextView (id: tvSubQuestionSubTitle,TextSize:14sp)
-|  |  +-------------------------------------------+  |  | 
-|  |  |  +-------------------------------------+  |  |  | <-- RadioGroup(orientation:vertical u horizontal)
-|  |  |  | (•) Opción 1                        |  |  |  | <-- MaterialRadioButton
-|  |  |  | ( ) Opción 2                        |  |  |  | <-- MaterialRadioButton
-|  |  |  +-------------------------------------+  |  |  |
-|  |             +------------------+                |  | <-- MaterialButton
-|  |             |  Agregar Otros   |                |  | 
-|  |             +------------------+                |  |
-|  |  +-------------------------------------------+  |  | <-- RecyclerView 
-|  |  |  Otros 1              | Editar | Eliminar |  |  | <-- TextView,ImageButton,ImageButton
-|  |  +-------------------------------------------+  |  |
-|  |  |  ....                                     |  |  |
-|  |  +-------------------------------------------+  |  |
-|  |  |  Otros N              | Editar | Eliminar |  |  | <-- TextView,ImageButton,ImageButton
-|  |  +-------------------------------------------+  |  |
-|  +-------------------------------------------------+  |
-+-------------------------------------------------------+
-```
-
+24 componen++++++tes
 ### Especificaciones de componentes :
 * **Componente de pregunta :** Este debe aparecer siempre para cada pregunta.
 * El Título Sección se visualiza si la pregunta es la primera de la seccion, no siempre se visualiza.
@@ -581,6 +526,8 @@
 * intercatuar entre componentes de una pregunta, ya que un check puede ocultar otro componente.
 * quitar propiedades de cardview para que nos evea dos pregunta en una.
 * FALTA ANALIZAR EL COMPONENTE PARA 559-4  
+* pregunta 558-7 tiene que volver a evaluarse ya que en pdf presenta opcion 7 pero en tablet 7A que al dar si aparece otras subpreguntas.
+* 
 
 ### Ejemplo de como debe visualizarse preguntas y subpreguntas en una sección :
 * Se visualiza las sección Actividades con 2 preguntas 501A y 502.
