@@ -37,7 +37,7 @@
 * tipo 1: numeros y decimales.
 * tipo 2: numeros y texto.
 <!-- 400A(3),Fecha400,416,418(2,3,4,5,10,6,7,11,8),
-     505A,505B,506,512(2),513(1,2,3,4,5,6,7,8),513A1,513A2,516,517(2),518,520,536,543,545F,551,554,558B(Año),559-A*,559-B*,559-D*,559-F*(Total,Miembros), -->
+     505A,505B,506,512(2),513(1,2,3,4,5,6,7,8),513A1,513A2,516,517(2),518,520,536,543,545F,551,554,556Pais_Pais*,556Ext_Ext*,558B(Año),559-A*,559-B*,559-D*,559-F*(Total,Miembros), -->
 ```text
 +-------------------------------------------------------+ <-- MaterialCardView (cornerRadius 12dp)
 |  +-------------------------------------------------+  | <-- LinearLayout (vertical u horizontal)
@@ -77,6 +77,9 @@
 +-------------------------------------------------------+
 ```
 ### EditText Inactivo por RadioGroup.
+* El EditText se inactivara si se marca culquier opcion.
+* El EditText se activara cuando no se haya marcado ninguna opcion.
+* Cuando se haya activado alguna opción del radigroup, se mantendra presionada por unos segundos la opcion y se limpiarar el radigroup.
 <!-- 511B -->
 ```text
 
@@ -98,33 +101,16 @@
 +-------------------------------------------------------+
 ```
 
-
-### EditText Especifique y valor Activo/Inactivo por RadioGroup.
-<!--544(8),558(7)  -->
-```text
-
-+-------------------------------------------------------+ <-- MaterialCardView (cornerRadius 12dp)
-|  +-------------------------------------------------+  | <-- LinearLayout (vertical u horizontal)
-|  |   Título Subpregunta                            |  | <-- TextView (id: tvQuestionSubTitle, bold,TextSize:14sp)
-|  |   Subtítulo Subpregunta                         |  | <-- TextView (id: tvSubQuestionSubTitle,TextSize:14sp)
-|  |  +-------------------------------------------+  |  | <-- LinearLayout (vertical u horizontal)
-|  |  |  +-------------------------------------+  |  |  | <-- TextInputLayout (OutlinedBox)
-|  |  |  | Opc.1(Activa)/Opc.2 (Inactivo)      |  |  |  | <-- TextInputEditText 
-|  |  |  +-------------------------------------+  |  |  |
-|  |  |  +-------------------------------------+  |  |  | <-- RadioGroup(orientation:vertical u horizontal)
-|  |  |  | (•) Opción 1                        |  |  |  | <-- MaterialRadioButton
-|  |  |  | ( ) Opción 2                        |  |  |  | <-- MaterialRadioButton
-|  |  |  +-------------------------------------+  |  |  |
-|  |  |  +-------------------------------------+  |  |  | <-- TextInputLayout (OutlinedBox)
-|  |  |  | Opc.1(Activa)/Opc.2 (Inactivo)      |  |  |  | <-- TextInputEditText 
-|  |  |  +-------------------------------------+  |  |  |
-|  |  +-------------------------------------------+  |  |
-|  +-------------------------------------------------+  |
-+-------------------------------------------------------+
-```
-
 ### CheckBox (Cerrada-Multiple).
-<!-- 558B(No Sabe),558E1,558G  -->
+* El checkbox permitira seleccionar más de una opción.
+* El checkbox se visualizara de 2 formas: checkbox y checkbox con especifique.
+* Forma 1 : siempre aparacera el checkbox y el especifique nose visualizara nunca.
+* Forma 2 : cada checkbox tendra un EditText especifique, este se mostrara bloqueado al iniciar. cuando se seleccione la opcion se habilitara el especifique de cada opcion.
+* No todas las opciones del checkbox tendran su EditText especifique.
+* En algunas opciones del checkbox debera aparecer al lado derecho o al terminar el titulo de la opcion un button de anexo que al presionar aparesca un dialogo informativo. 
+<!-- #300A1,#314B,#314B1,#316A,
+     402(Anexo),#403,#404,#409,#415*,
+     #511,#537,#550,#558H(1,2,3,4,5,6,7,8,9),558B(No Sabe),558E1,558G  -->
 ```text
 
 +------------------------------------------------------+ <-- MaterialCardView (cornerRadius 12dp)
@@ -132,25 +118,8 @@
 |  |   Título Subpregunta                            |  | <-- TextView (id: tvQuestionSubTitle, bold,TextSize:14sp)
 |  |   Subtítulo Subpregunta                         |  | <-- TextView (id: tvSubQuestionSubTitle,TextSize:14sp)
 |  |  +-------------------------------------------+  |  | 
-|  |  |  [x] Opción 1 (seleccionada)              |  |  | <-- MaterialCheckBox (id: cbOption1)
-|  |  |  [ ] Opción 2 (sin marcar)                |  |  | <-- MaterialCheckBox (id: cbOption2)
-|  |  |  [ ] Opción 3 (sin marcar)                |  |  | <-- MaterialCheckBox (id: cbOption3)
-|  |  +-------------------------------------------+  |  |
-|  +-------------------------------------------------+  |
-+-------------------------------------------------------+
-```
-
-### CheckBox activado con especifique posterior.
-<!-- P300A1,314B,314B1,316A,403,404,409,415,511,537,550,558H(1,2,3,4,5,6,7,8,9) -->
-```text
-
-+------------------------------------------------------+ <-- MaterialCardView (cornerRadius 12dp)
-|  +-------------------------------------------------+  | <-- LinearLayout (vertical u horizontal)
-|  |   Título Subpregunta                            |  | <-- TextView (id: tvQuestionSubTitle, bold,TextSize:14sp)
-|  |   Subtítulo Subpregunta                         |  | <-- TextView (id: tvSubQuestionSubTitle,TextSize:14sp)
-|  |  +-------------------------------------------+  |  | 
-|  |  |  [ ] Opción 1 (sin marcar)                |  |  | <-- MaterialCheckBox (id: cbOption1)
-|  |  |  [x] Opción 2 (seleccionada)              |  |  | <-- MaterialCheckBox (id: cbOption2)
+|  |  |  [x] Opción 1 (seleccionada)      [Anexo] |  |  | <-- MaterialCheckBox (id: cbOption1) | MaterialButton
+|  |  |  [x] Opción 2 (seleccionada)      [Anexo] |  |  | <-- MaterialCheckBox (id: cbOption2) | MaterialButton
 |  |  |      +--------------------------+         |  |  | <-- TextInputLayout (OutlinedBox)
 |  |  |      | especifique opción 2     |         |  |  | <-- TextInputEditText 
 |  |  |      +--------------------------+         |  |  |
@@ -158,57 +127,23 @@
 |  |  |      +--------------------------+         |  |  | <-- TextInputLayout (OutlinedBox)
 |  |  |      | especifique opción 3     |         |  |  | <-- TextInputEditText 
 |  |  |      +--------------------------+         |  |  |
+|  |  |  [ ] Opción 4 (sin marcar)                |  |  | <-- MaterialCheckBox (id: cbOption4)
 |  |  +-------------------------------------------+  |  |
-|  +-------------------------------------------------+  |
-+-------------------------------------------------------+
-```
-
-### CheckBox con anexo por opcion
-<!-- 402 -->
-```text
-
-+-------------------------------------------------------+ <-- MaterialCardView (cornerRadius 12dp)
-|  +-------------------------------------------------+  | <-- LinearLayout (vertical u horizontal)
-|  |   Título Subpregunta                            |  | <-- TextView (id: tvQuestionSubTitle, bold,TextSize:14sp)
-|  |   Subtítulo Subpregunta                         |  | <-- TextView (id: tvSubQuestionSubTitle,TextSize:14sp)
-|  |  +-------------------------------------------+  |  | 
-|  |  |                     +------------+        |  |  | <-- MaterialCheckBox/TextInputLayout (OutlinedBox)
-|  |  |  [ ] Opción 1       |   Anexo1   |        |  |  | <-- TextInputEditText 
-|  |  |                     +------------+        |  |  |
-|  |  |                     +------------+        |  |  | <-- MaterialCheckBox/TextInputLayout (OutlinedBox)
-|  |  |  [x] Opción 2       |   Anexo2   |        |  |  | <-- TextInputEditText 
-|  |  |                     +------------+        |  |  |
-|  |  |                     +------------+        |  |  | <-- MaterialCheckBox/TextInputLayout (OutlinedBox)
-|  |  |  [ ] Opción 3       |   Anexo3   |        |  |  | <-- TextInputEditText 
-|  |  |                     +------------+        |  |  |
-|  |  +-------------------------------------------+  |  |
-|  +-------------------------------------------------+  |
+|  +-------------------------------------------------+  | 
 +-------------------------------------------------------+
 ```
 
 ### RadioGroup (Cerrada Unica).
+* El RadioGroup permitira seleccionar solo una opcion.
+* El RadioGroup se visualizara de 2 formas: RadioGroup y RadioGroup con especifique.
+* Forma 1 : siempre aparacera el RadioGroup y el especifique nose visualizara nunca.
+* Forma 2 : algunas o todas las ocpiones del RadioGroup se visulizara con EditText especifique debajo de cada opcion, este EditText se mostrara bloqueado al iniciar, cuando se seleccione la opcion se habilitara el especifique.
+* No todas las opciones del checkbox tendran su EditText especifique.
+* En algunas opciones del RadioGroup al presionar aparecera un dialogo donde habra preguntas que responder.
+
 <!-- 303,#305,306,307,308B(5),310-B1,312(2),314A,314D,316(1,2,3,4,5,6,7,8,12),#316(9,10,11),316B,#316C(10),
      401C,401F,401G,401H1(7),401,413B(1,2),413C(1,2),413D(1,2),413E(1,2),414(1,10,11,14,15),#417*,419(1,2,3,4,5,6,7),419B(1,2,3,4,5,6,7,8),
-     501A,502,503,504(1,2,3,4,5,6,7,8,9,10,12),504B1,504C,506A,507,508,509,509A,510A1,510B,511A1,512(1),514,515(1,2,4,5,6,7,8,9,10,12),517,517B1,517C,517D(1),519,520A,521,521A,521C,523,528,535,539,542,545,547,548,548A,549,552,556*(1,2,3,4,5,6,7,8),558D2,559*(1,2,3),559-C*,559-E*-->
-```text
-
-+-------------------------------------------------------+ <-- MaterialCardView (cornerRadius 12dp)
-|  +-------------------------------------------------+  | <-- LinearLayout (vertical u horizontal)
-|  |   Título Subpregunta                            |  | <-- TextView (id: tvQuestionSubTitle, bold,TextSize:14sp)
-|  |   Subtítulo Subpregunta                         |  | <-- TextView (id: tvSubQuestionSubTitle,TextSize:14sp)
-|  |  +-------------------------------------------+  |  | <-- RadioGroup(orientation:vertical u horizontal)
-|  |  |  (•) Opción 1                             |  |  | <-- MaterialRadioButton
-|  |  |  ( ) Opción 2                             |  |  | <-- MaterialRadioButton
-|  |  |  ( ) Opción 3                             |  |  | <-- MaterialRadioButton
-|  |  +-------------------------------------------+  |  |
-|  +-------------------------------------------------+  |
-+-------------------------------------------------------+
-```
-
-### RadioGroup con Especifique.(UNA OPCION PueDE ABRIR UN DIALOGO)
-<!-- 305,316(3)316C(1),
-     417,
-     504A1,510,511A,517A,520A,521D,546,555,558A,558C1,558F1_A,558F1_B-->
+     501A,502,503,504(1,2,3,4,5,6,7,8,9,10,12,#11),#504A1,504B1,504C,506A,507,508,509,509A,#510,510A1,510B,511A1,#511A,512(1),514,515(1,2,4,5,6,7,8,9,10,#11,12),517,#517A,517B1,517C,517D(1),519,#520A,521,521A,521C,521D,523,528,535,539,542,545,#546,547,548,548A,549,552,#555,556(1,2,3,4,5,6,7,8(evaluar en app),#9),#556_Inst*,#556_Dest*,#558A,#558C1,558D2,#558C1,#558F1_A,#558F1_B,559*(1,2,3),559-C*,559-E*-->
 ```text
 
 +-------------------------------------------------------+ <-- MaterialCardView (cornerRadius 12dp)
@@ -218,8 +153,8 @@
 |  |  +-------------------------------------------+  |  | <-- RadioGroup(orientation:vertical u horizontal)
 |  |  |  ( ) Opción 1                             |  |  | <-- MaterialRadioButton
 |  |  |  ( ) Opción 2                             |  |  | <-- MaterialRadioButton
-|  |  |  (•) Opción 3                             |  |  | <-- MaterialRadioButton
-|  |  |      +--------------------------+         |  |  | <-- TextInputLayout (OutlinedBox)
+|  |  |  ( ) Opción 3                             |  |  | <-- MaterialRadioButton
+|  |  |      +--------------------------+         |  |  | <-- TextInputLayout (OutlinedBox),bloqueado porque no esta seleccionada.
 |  |  |      | Especifique Opción 3     |         |  |  | <-- TextInputEditText 
 |  |  |      +--------------------------+         |  |  |
 |  |  |  (•) Opción 4                             |  |  | <-- MaterialRadioButton
@@ -232,7 +167,11 @@
 ```
 
 ### RadioGroup con EditText Activo/Inactivo.
-<!-- *414(5,12),*419(8),504(11),515(11),544(1,2,3,4,5,6,7),556*(9),558(1,2,3,4,5,6)  -->
+* tendra  Radiogroup y un EditText.
+* El Radiogroup tendra las mismas propiedades que el componente RadioGroup.
+* El EditText se activara de acuerdo a las opciones que se marque en el radiogroup.
+<!-- *414(5,12),*419(8),
+      544(1,2,3,4,5,6,7,#8),558(1,2,3,4,5,6,#7)  -->
 ```text
 
 +-------------------------------------------------------+ <-- MaterialCardView (cornerRadius 12dp)
@@ -241,8 +180,12 @@
 |  |   Subtítulo Subpregunta                         |  | <-- TextView (id: tvSubQuestionSubTitle,TextSize:14sp)
 |  |  +-------------------------------------------+  |  | <-- LinearLayout (vertical u horizontal)
 |  |  |  +-------------------------------------+  |  |  | <-- RadioGroup(orientation:vertical u horizontal)
-|  |  |  | (•) Opción 1                        |  |  |  | <-- MaterialRadioButton
+|  |  |  | ( ) Opción 1                        |  |  |  | <-- MaterialRadioButton
 |  |  |  | ( ) Opción 2                        |  |  |  | <-- MaterialRadioButton
+|  |  |  | (•) Opción 3                        |  |  |  | <-- MaterialRadioButton
+|  |  |  |    +--------------------------+     |  |  |  | <-- TextInputLayout (OutlinedBox)
+|  |  |  |    | Especifique Opción 3     |     |  |  |  | <-- TextInputEditText 
+|  |  |  |    +--------------------------+     |  |  |  |
 |  |  |  +-------------------------------------+  |  |  |
 |  |  |  +-------------------------------------+  |  |  | <-- TextInputLayout (OutlinedBox)
 |  |  |  | Opc.1(Activa)/Opc.2 (Inactivo)      |  |  |  | <-- TextInputEditText 
@@ -253,11 +196,12 @@
 ```
 
 ### Spinner (Cerrada Unica) con EditText Especifique.
-* El Spinner mostrara las ocpiones al presionar el triangulo.
+* El Spinner mostrara las opciones al presionarlo.
 * El spinner se visualizara de 2 formas: Spinner y Spinner con especifique.
 * Forma 1 : siempre aparacera el spinner y el especifique nose visualizara nunca.
 * Forma 2 : El Spinner se visulizara con EditText especifique, este se mostrara bloqueado al iniciar, cuando se seleccione la opcion se habilitara el especifique.No todas las opciones del spinner habilitan el especifique. 
-<!-- 301(4),304(4),308(4),558B(Mes),#559B* -->
+<!-- 301(4),304(4),308(4),558B(Mes),
+     #559B*,556Fre_Pais*,556Dpto_pais*,556Fre_Ext* -->
 ```text
 
 +-------------------------------------------------------+ <-- MaterialCardView (cornerRadius 12dp)
