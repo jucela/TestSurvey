@@ -36,9 +36,10 @@
 * El EditText debera permitir habilitar el teclado en dos tipos.
 * tipo 1: numeros y decimales.
 * tipo 2: numeros y texto.
-<!-- 311B*,311D_1*,311D_2*,311D_3*,311D_4*,311D_5*,311D_6*,311D_7*,311E*,312B*,312C_1*,312C_2*,312C_3*,312C_4*,312C_5*,312C_6*,312D
+<!-- 104,104A,105(Monto),106,107D*,110C1,117*(pagado),117*(donado),117*(autoconsumo),110A,119T*,119M*,119H*,119A1*,120*
+     311B*,311D_1*,311D_2*,311D_3*,311D_4*,311D_5*,311D_6*,311D_7*,311E*,312B*,312C_1*,312C_2*,312C_3*,312C_4*,312C_5*,312C_6*,312D
      400A(3),Fecha400,416,418(2,3,4,5,10,6,7,11,8),
-     505A,505B,506,512(2),513(1,2,3,4,5,6,7,8),513A1,513A2,516,517(2),518,520,536,543,545F,551,554,556Pais_Pais*,556Ext_Ext*,557*(monto),558B(Año),559-A*,559-B*,559-D*,559-F*(Total,Miembros), -->
+     505A,505B,506,512(2),513(1,2,3,4,5,6,7,8),513A1,513A2,516,517(2),518,520,536,543,545F,551,554,556Pais_Pais*,556Ext_Ext*,557*(monto),558B(Año),559-A*,559-B*,559-D*,559-F*(Total,Miembros) -->
 ```text
 +-------------------------------------------------------+ <-- MaterialCardView (cornerRadius 12dp)
 |  +-------------------------------------------------+  | <-- LinearLayout (vertical u horizontal)
@@ -51,7 +52,7 @@
 +-------------------------------------------------------+
 ```
 
-### EditText y CheckBox con Especifique
+### EditText y CheckBox con Especifique.
    * El EditText superior y los checkBox siempre debera visualizarse.
    * El EditText superior se bloquerara o desbloqueara de acuerdo a 1 a más las opciones del checkbox.
    * El EditText especifique iniciara oculto pero debera aparecer si se marca una opcion y ocultarse si se desmarca.
@@ -77,6 +78,7 @@
 |  +-------------------------------------------------+  |
 +-------------------------------------------------------+
 ```
+
 ### EditText Inactivo por RadioGroup.
 * El EditText se inactivara si se marca culquier opcion.
 * El EditText se activara cuando no se haya marcado ninguna opcion.
@@ -109,7 +111,8 @@
 * Forma 2 : cada checkbox tendra un EditText especifique, este se mostrara bloqueado al iniciar. cuando se seleccione la opcion se habilitara el especifique de cada opcion.
 * No todas las opciones del checkbox tendran su EditText especifique.
 * En algunas opciones del checkbox debera aparecer al lado derecho o al terminar el titulo de la opcion un button de anexo que al presionar aparesca un dialogo informativo. 
-<!-- #300A1,301B,308C,310-C1,310E,#311A*,#314B(opción 6 con anexo),#314B1,#316A,
+<!-- #107C*,#112,#113,114,114B,110,
+     #300A1,301B,308C,310-C1,310E,#311A*,#314B(opción 6 con anexo),#314B1,#316A,
      402(Anexo),#403,#404,#409,#415*,
      #511,#537,#550,#558H(1,2,3,4,5,6,7,8,9),558B(No Sabe),558E1,558G  -->
 ```text
@@ -144,7 +147,8 @@
 * En algunos casos (414-5,12 ó 311-7) en opciones con especifique al abrir el dialogo se agregaran datos y esos datos que se ingresaron en el dilogo se mostraran en el EditText especifique(no se podra editar). 
 * Este componente tendria un botón anexo que al presionar aparecera un dialogo de información.
 
-<!-- 301A,303,#305,306,307,308B(5),310-B1,*311(1(Anexo),2(Anexo),3(Anexo),4(Anexo),5(Anexo),6(Anexo),#7(Anexo),8,9),*312(1,2),314A,314D,316(1,2,3,4,5,6,7,8,12),#316(9,10,11),316B,#316C(10),
+<!-- #102A,#103,#103A,104B_1,104B_2,#105,106A,106B,*107B(1,2,3,4),#110,110B,110C,#111(dialog con opciones),*117(1,2,3,4,5,6,7,8,9,10,11,12,13,14,17,#15,16),117(incluido),110D,#110E,121A1*,#123*(dialog con opciones)
+     301A,303,#305,306,307,308B(5),310-B1,*311(1(Anexo),2(Anexo),3(Anexo),4(Anexo),5(Anexo),6(Anexo),#7(Anexo),8,9),*312(1,2),314A,314D,316(1,2,3,4,5,6,7,8,12),#316(9,10,11),316B,#316C(10),
      401C,401F,401G1,401H1(7),401(Anexo),413B(1,2),413C(1,2),413D(1,2),413E(1,2),*414(1,2(anexo),3(anexo),4(anexo),#5,6(anexo),7(anexo),8(anexo),9(anexo),10,11,#12,13A(anexo),13B(anexo),14,15),#417*,*419(1,2,3,4,5,6,7,#8),419B*,420,
      501A,502,503,504(1,2,3,4,5,6,7,8,9,10,12,#11),#504A1,504B1,504C,506A,507,508,509,509A,#510,510A1,510B,511A1,#511A,512(1),514,515(1,2,4,5,6,7,8,9,10,#11,12),517,#517A,517B1,517C,517D(1),519,#520A,521,521A,521C,521D,523,528,535,539,542,545,#546,547,548,548A,549,552,#555,556(1,2,3,4,5,6,7,8(evaluar en app),#9),#556_Inst*,#556_Dest*,#558A,*557(1,2,3,4,5,6,7,#8),#558C1,558D2,#558C1,#558F1_A,#558F1_B,559*(1,2,3),559-C*,559-E*-->
 ```text
@@ -206,7 +210,8 @@
 * El spinner se visualizara de 2 formas: Spinner y Spinner con especifique.
 * Forma 1 : siempre aparacera el spinner y el especifique nose visualizara nunca.
 * Forma 2 : El Spinner se visulizara con EditText especifique, este se mostrara bloqueado al iniciar, cuando se seleccione la opcion se habilitara el especifique.No todas las opciones del spinner habilitan el especifique. 
-<!-- 301(4),301B(Dpto)304(4),308(4),310E(Dpto),311E,
+<!-- 101,113(Mayor),
+     301(4),301B(Dpto)304(4),308(4),310E(Dpto),311E,
      558B(Mes),#559B*,556Fre_Pais*,556Dpto_pais*,556Fre_Ext*,557*(frecuencia) -->
 ```text
 
@@ -224,7 +229,11 @@
 +-------------------------------------------------------+
 ```
 
-### Spinner y Editext activos/inactivos por checkBox
+### Spinner y Editext activos/inactivos por checkBox.
+  * El spinner tendra una lista de opciones.
+  * En el EditText se ingresara números.
+  * El checkbox si se activa bloqueara el spinner y el EditText, en el EditText bloqueado seteara 999999 por defecto.
+  * El checkbox si se desactiva debera desbloquear el spinner y el EditText.
 <!-- 529 (1,2,3,4,5), 540(1,2,3,4,5) -->
 ```text
 
@@ -245,7 +254,13 @@
 +-------------------------------------------------------+
 ```
 
-### Especifique,Spinner y Editext activos/inactivos por checkBox
+
+### EditText Especifique,Spinner y Editext activos/inactivos por checkBox.
+  * El EditText Especifique se ingresara texto con números.
+  * El Spinner tendra una lista de opciones.
+  * En el EditText se ingresara números.
+  * El checkbox si se activa bloqueara el EditText Especifique,Spinner y el EditText, en el EditText bloqueado seteara 999999 por defecto.
+  * El checkbox si se desactiva debera desbloquear el spinner y el EditText.
 <!-- 529 (6), 540(6) -->
 ```text
 
@@ -331,8 +346,8 @@
 
 ### Button Observación .
 * Al presionar el boton se visualizara un dialog de captura de observación.
-* El dialog tendra un título en la parte superior , un Edittext para ingresar texto ,un botón cerrar y boton Guardar.
-<!-- 558D2(Obs) -->
+* El dialog tendra un título en la parte superior, un Edittext para ingresar texto ,un botón cerrar y boton Guardar.
+<!-- 110,111,558D2(Obs) -->
 ```text
 
 +-------------------------------------------------------+ <-- MaterialCardView (cornerRadius 12dp)
@@ -366,6 +381,9 @@
 * quitar propiedades de cardview para que nos evea dos pregunta en una.
 * FALTA ANALIZAR EL COMPONENTE PARA 559-4  
 * pregunta 558-7 tiene que volver a evaluarse ya que en pdf presenta opcion 7 pero en tablet 7A que al dar si aparece otras subpreguntas.
+*  analisar 111,123 para fijar compponenete dialogo que retorno valor seleccionado.
+*  analizar modulo de mascotas para fijar componente.
+* analizar modulo 200 doble
 
 
 ### Ejemplo de como debe visualizarse preguntas y subpreguntas en una sección :
