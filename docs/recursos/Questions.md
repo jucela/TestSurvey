@@ -36,8 +36,8 @@
 * El EditText debera permitir habilitar el teclado en dos tipos.
 * tipo 1: numeros y decimales.
 * tipo 2: numeros y texto.
-<!-- 104,104A,105(Monto),106,107D*,110C1,117*(pagado),117*(donado),117*(autoconsumo),110A,119T*,119M*,119H*,119A1*,120*
-     311B*,311D_1*,311D_2*,311D_3*,311D_4*,311D_5*,311D_6*,311D_7*,311E*,312B*,312C_1*,312C_2*,312C_3*,312C_4*,312C_5*,312C_6*,312D
+<!-- 104,104A,105(Monto),106,107D*,110C1,110C2,110C3,117*(pagado),117*(donado),117*(autoconsumo),110A,119T*,119M*,119H*,119A1*,120* 
+301A,301B,310C1,310E,311B*,311D_1*,311D_2*,311D_3*,311D_4*,311D_5*,311D_6*,311D_7*,311E*,312B*,312C_1*,312C_2*,312C_3*,312C_4*,312C_5*,312C_6*,312D,315A,315B(12,3,4,5,6,TOTAL)
      400A(3),Fecha400,416,418(2,3,4,5,10,6,7,11,8),
      505A,505B,506,512(2),513(1,2,3,4,5,6,7,8),513A1,513A2,516,517(2),518,520,536,543,545F,551,554,556Pais_Pais*,556Ext_Ext*,557*(monto),558B(Año),559-A*,559-B*,559-D*,559-F*(Total,Miembros) -->
 ```text
@@ -111,10 +111,10 @@
 * Forma 2 : cada checkbox tendra un EditText especifique, este se mostrara bloqueado al iniciar. cuando se seleccione la opcion se habilitara el especifique de cada opcion.
 * No todas las opciones del checkbox tendran su EditText especifique.
 * En algunas opciones del checkbox debera aparecer al lado derecho o al terminar el titulo de la opcion un button de anexo que al presionar aparesca un dialogo informativo. 
-<!-- #107C*,#112,#113,114,114B,110,
-     #300A1,301B,308C,310-C1,310E,#311A*,#314B(opción 6 con anexo),#314B1,#316A,
-     402(Anexo),#403,#404,#409,#415*,
-     #511,#537,#550,#558H(1,2,3,4,5,6,7,8,9),558B(No Sabe),558E1,558G  -->
+<!-- #88,#107C*,#112,#113,114,114B,
+     #300A1,301B,308C,310-C1,310E,#311A*,#314B(opción 6 con anexo),#314B1,#315,#316A,
+     402(Anexo),#403,#404,#409,#415*,..
+     #511,#537,#550,#558A,#558H(1,2,3,4,5,6,7,8,9),558B(No Sabe),558E1,558G  -->
 ```text
 
 +------------------------------------------------------+ <-- MaterialCardView (cornerRadius 12dp)
@@ -147,10 +147,11 @@
 * En algunos casos (414-5,12 ó 311-7) en opciones con especifique al abrir el dialogo se agregaran datos y esos datos que se ingresaron en el dilogo se mostraran en el EditText especifique(no se podra editar). 
 * Este componente tendria un botón anexo que al presionar aparecera un dialogo de información.
 
-<!-- #102A,#103,#103A,104B_1,104B_2,#105,106A,106B,*107B(1,2,3,4),#110,110B,110C,#111(dialog con opciones),*117(1,2,3,4,5,6,7,8,9,10,11,12,13,14,17,#15,16),117(incluido),110D,#110E,121A1*,#123*(dialog con opciones)
-     301A,303,#305,306,307,308B(5),310-B1,*311(1(Anexo),2(Anexo),3(Anexo),4(Anexo),5(Anexo),6(Anexo),#7(Anexo),8,9),*312(1,2),314A,314D,316(1,2,3,4,5,6,7,8,12),#316(9,10,11),316B,#316C(10),
+<!-- #102A,#103,#103A,104B_1,104B_2,#105,106A,106B,*107B(1,2,3,4),#110,110B,110C,#111(dialog con opciones),#112A,*117(1,2,3,4,5,6,7,8,9,10,11,12,13,14,17,#15,16),117(incluido),110D,#110E,121A1*,#123*(dialog con opciones)
+     301A,302(1,2),303,,#305,306,307,308B(5),310A,310-B1,*311(1(Anexo),2(Anexo),3(Anexo),4(Anexo),5(Anexo),6(Anexo),#7(Anexo),8,9),*312(1,2),
+     #313A,314A,314D,316(1,2,3,4,5,6,7,8,12),#316(9,10,11),316B,#316C(10),317,318,319,#320
      401C,401F,401G1,401H1(7),401(Anexo),413B(1,2),413C(1,2),413D(1,2),413E(1,2),*414(1,2(anexo),3(anexo),4(anexo),#5,6(anexo),7(anexo),8(anexo),9(anexo),10,11,#12,13A(anexo),13B(anexo),14,15),#417*,*419(1,2,3,4,5,6,7,#8),419B*,420,
-     501A,502,503,504(1,2,3,4,5,6,7,8,9,10,12,#11),#504A1,504B1,504C,506A,507,508,509,509A,#510,510A1,510B,511A1,#511A,512(1),514,515(1,2,4,5,6,7,8,9,10,#11,12),517,#517A,517B1,517C,517D(1),519,#520A,521,521A,521C,521D,523,528,535,539,542,545,#546,547,548,548A,549,552,#555,556(1,2,3,4,5,6,7,8(evaluar en app),#9),#556_Inst*,#556_Dest*,#558A,*557(1,2,3,4,5,6,7,#8),#558C1,558D2,#558C1,#558F1_A,#558F1_B,559*(1,2,3),559-C*,559-E*-->
+     501,501A,502,503,504(1,2,3,4,5,6,7,8,9,10,12,#11),#504A1,504B1,504C,506A,507,508,509,509A,#510,510A1,510B,511A1,#511A,512(1),514,515(1,2,4,5,6,7,8,9,10,#11,12),517,#517A,517B1,517C,517D(1),519,#520A,521,521A,521C,521D,523,528,535,539,542,545,545A,#545B,545C,#545D,545E,#546,547,548,548A,549,552,#555,556(1,2,3,4,5,6,7,8(evaluar en app),#9),#556_Inst*,#556_Dest*,*557(1,2,3,4,5,6,7,#8),#558C1,558D2,#558F1_A,#558F1_B,559*(1,2,3,4),559-C*,559-E*,560(1.1,1.2,1.3,1.4,1.5,1.6,1.8,#1.7,2,3,4)-->
 ```text
 
 +-------------------------------------------------------+ <-- MaterialCardView (cornerRadius 12dp)
@@ -211,7 +212,7 @@
 * Forma 1 : siempre aparacera el spinner y el especifique nose visualizara nunca.
 * Forma 2 : El Spinner se visulizara con EditText especifique, este se mostrara bloqueado al iniciar, cuando se seleccione la opcion se habilitara el especifique.No todas las opciones del spinner habilitan el especifique. 
 <!-- 101,113(Mayor),
-     301(4),301B(Dpto)304(4),308(4),310E(Dpto),311E,
+     301(4),301B(Dpto)304(4),308(4),310E(Dpto),311E,319A,
      558B(Mes),#559B*,556Fre_Pais*,556Dpto_pais*,556Fre_Ext*,557*(frecuencia) -->
 ```text
 
@@ -652,3 +653,204 @@
 
 
 ..........................
+```text
++---------------------------------------------------------+ <-- LinearLayout (id: lyContainer, orientation:vertical, padding:4dp)
+|                                                         |
+|  Titulo                                                 | <-- TextView (id: tvTitulo, bold, textSize:18sp)
+|  Subtitulo                                              | <-- TextView (id: tvSubtitulo, textSize:14sp)
+|                                                         |
+|  +---------------------------------------------------+  | <-- LinearLayout (id: lyContainerQuestion, orientation:vertical, padding:4dp)
+|  |                                                   |  |
+|  |  +---------------------------------------------+  |  |
+|  |  |  +---------------------------+ +-------+    |  |  |<-- LinearLayout (id: lyContainerSelection, orientation:horizontal)
+|  |  |  | Seleccione Opcion     ▼   | |Agregar|    |  |  |
+|  |  |  +---------------------------+ +-------+    |  |  |
+|  |  +---------------------------------------------+  |  |
+|  |  +---------------------------------------------+  |  | 
+|  |  | Ingrese Especifique                         |  |  | 
+|  |  +---------------------------------------------+  |  |
+|  |  +---------------------------------------------+  |  | <-- RecyclerView (id: rvOpciones)
+|  |  |                                             |  |  |
+|  |  | Opcion 1                | Editar | Eliminar |  |  |
+|  |  | Opcion 2                | Editar | Eliminar |  |  | 
+|  |  | Opcion 3                | Editar | Eliminar |  |  | 
+|  |  |                                             |  |  |
+|  |  +---------------------------------------------+  |  |
+|  +---------------------------------------------------+  |
+|                                                         |
++---------------------------------------------------------+
+```
+
+### DIALOG CARRERA
+- Al presionar el botón se visualizará un Dialog de captura de observación.  
+- El Dialog tendrá un título en la parte superior (`TextView`), un campo para ingresar texto (`EditText`), un botón Cerrar (`Button`) y un botón Guardar (`Button`).
+- El `EditText` deberá permitir configurar dos tipos de teclado:
+- **Tipo 1:** Numérico con soporte para decimales.
+- **Tipo 2:** Alfanumérico (números y texto).
+<!-- 301A -->
+```text
++---------------------------------------------------------+ <-- LinearLayout 
+|                                                         |
+|           Ingrese el Nombre de la Carrera               | <-- textView
+|                                                         |
+|  +---------------------------------------------------+  |
+|  |            Titulo/opcion                          |  | <-- textView
+|  +---------------------------------------------------+  |
+|  +---------------------------------------------------+  |
+|  |           Ingrese Busqueda.....                   |  | <-- EditText
+|  +---------------------------------------------------+  |
+|  +---------------------------------------------------+  | <-- RecycleView 
+|  |     Carrera Superior Unv.     |     Codigo        |  | <-- CardView(header)
+|  +---------------------------------------------------+  |
+|  |     Opcion 1                  |      231345       |  | <-- Adapter(item)
+|  |     Opcion 2                  |                   |  | 
+|  |     Opcion 3                  |                   |  |
+|  |     Opcion 1                  |                   |  |
+|  |     Opcion 1                  |                   |  |
+|  +---------------------------------------------------+  |
+|         +---------+             +---------+             |
+|         | Aceptar |             |Cancelar |             | <-- Button/Button 
+|         +---------+             +---------+             |
++---------------------------------------------------------+
+
+```
+
+### Dialog  Centro de Estudios 
+- Al presionar el botón correspondiente se visualizará un Dialog para seleccionar el Centro de Estudios. 
+- El Dialog tendrá un título principal en la parte superior (`TextView`).
+- Se mostrarán dos títulos u opciones informativas (`TextView`).
+- Contará con un campo de búsqueda (`EditText`) para filtrar los centros de estudios.
+- Se visualizará un `RecyclerView` con una lista de centros de estudios, mostrando las columnas: Carrera Superior Universitaria, Localidad y Código.
+- Cada registro de la lista se generará mediante un Adapter (`CardView`).
+- En la parte inferior tendrá dos botones: Aceptar (`Button`) y Cancelar (`Button`).
+- Al seleccionar un registro y presionar Aceptar, se confirmará la selección. El botón Cancelar cerrará el Dialog sin aplicar cambios.
+- <!--301B -->
+```text
+
++---------------------------------------------------------+ <-- LinearLayout 
+|                                                         |
+|       Ingrese el Nombre del Centro de Estudios          | <-- textView
+|                                                         |
+|  +---------------------------------------------------+  |
+|  |            Titulo/opcion 1                        |  | <-- textView
+|  +---------------------------------------------------+  |
+|  +---------------------------------------------------+  |
+|  |            Titulo/opcion 2                        |  | <-- textView
+|  +---------------------------------------------------+  |
+|  +---------------------------------------------------+  |
+|  |           Ingrese Busqueda.....                   |  | <-- EditText
+|  +---------------------------------------------------+  |
+|  +---------------------------------------------------+  | <-- RecycleView 
+|  | Carrera Superior Unv. |    Localidad    | Codigo  |  | <-- CardView(header)
+|  +---------------------------------------------------+  |
+|  |     Opcion 1          |      231345     |         |  | <-- Adapter(item)
+|  |     Opcion 2          |                 |         |  | 
+|  |     Opcion 3          |                 |         |  |
+|  |     Opcion 1          |                 |         |  |
+|  |     Opcion 1          |                 |         |  |
+|  +---------------------------------------------------+  |
+|         +---------+             +---------+             |
+|         | Aceptar |             |Cancelar |             | <-- Button/Button 
+|         +---------+             +---------+             |
++---------------------------------------------------------+
+```
+
+### Dialog Carrera Técnica .
+- Al presionar el botón correspondiente se visualizará un Dialog para seleccionar la Carrera Técnica.
+- El Dialog tendrá un título en la parte superior (`TextView`) indicando el nombre de la carrera.
+- Se incluirá un `RadioGroup` para seleccionar entre dos opciones mediante `MaterialRadioButton`, con orientación horizontal o vertical.
+- Contará con un campo de búsqueda (`EditText`) para filtrar las carreras disponibles.
+- Se visualizará un `RecyclerView` con el listado de carreras, mostrando las columnas: Carrera Superior Universitaria y Código.
+- Cada registro se generará dinámicamente mediante un Adapter (`CardView`).
+- En la parte inferior tendrá dos botones: Aceptar (`Button`) y Cancelar (`Button`).
+- Al seleccionar una carrera y presionar Aceptar, se confirmará la selección. El botón Cancelar cerrará el Dialog sin aplicar cambios.
+- <!--310C1 -->
+```text
++---------------------------------------------------------+ <-- LinearLayout 
+|                                                         |
+|           Ingrese el Nombre de la Carrera Tecnica       | <-- textView
+|                                                         |
+|  +---------------------------------------------------+  | <-- RadioGroup(orientation:vertical u horizontal)
+|  |           Opcion 1(•)  Opcion 2(•)                |  | <-- MaterialRadioButton
+|  +---------------------------------------------------+  |
+|  +---------------------------------------------------+  |
+|  |           Ingrese Busqueda.....                   |  | <-- EditText
+|  +---------------------------------------------------+  |
+|  +---------------------------------------------------+  | <-- RecycleView 
+|  |     Carrera Superior Unv.     |     Codigo        |  | <-- CardView(header)
+|  +---------------------------------------------------+  |
+|  |     Opcion 1                  |      231345       |  | <-- Adapter(item)
+|  |     Opcion 2                  |                   |  | 
+|  |     Opcion 3                  |                   |  |
+|  |     Opcion 1                  |                   |  |
+|  |     Opcion 1                  |                   |  |
+|  +---------------------------------------------------+  |
+|         +---------+             +---------+             |
+|         | Aceptar |             |Cancelar |             | <-- Button/Button 
+|         +---------+             +---------+             |
++---------------------------------------------------------+
+```
+
+### Dialog de búsqueda y selección de CETPRO .
+- Al presionar el botón correspondiente se visualizará un Dialog para buscar y seleccionar un CETPRO.
+- El Dialog tendrá un título en la parte superior (`TextView`) indicando el nombre del CETPRO.
+- Contará con un campo de ingreso de texto (`TextInputLayout` y `TextInputEditText`) para escribir el nombre del CETPRO que se desea buscar.
+- Tendrá un botón Buscar (`Button`) para ejecutar la búsqueda según el texto ingresado.
+- Se visualizará un `RecyclerView` con los resultados de búsqueda, mostrando las columnas: Carrera Superior Universitaria y Código.
+- Cada registro se generará dinámicamente mediante un Adapter (`CardView`).
+- En la parte inferior tendrá dos botones: Aceptar (`Button`) y Cancelar (`Button`).
+- Al seleccionar un registro y presionar Aceptar, se confirmará la selección del CETPRO. El botón Cancelar cerrará el Dialog sin aplicar cambios.
+- <!--310E -->
+```text
++---------------------------------------------------------------+ <-- LinearLayout 
+|                                                               |
+|               Ingrerse el nombre del CETPRO                   | <-- textView
+|   + -------------------------------------------------------+  |
+|   | +----------------------------------------------------+ |  | <-- TextInputLayout (OutlinedBox)
+|   | |           Escribe tu respuesta aquí...             | |  | <-- TextInputEditText
+|   | +----------------------------------------------------+ |  |
+|   |                  +--------------+                      |  |
+|   |                  |  Buscar      |                      |  |  <-- Button
+|   |                  +--------------+                      |  |
+|    +-------------------------------------------------------+  |
+|                                                               |
+|    +---------------------------------------------------+      | <-- RecycleView 
+|    |     Carrera Superior Unv.     |     Codigo        |      | <-- CardView(header)
+|    +---------------------------------------------------+      |
+|    |     Opcion 1                  |      231345       |      | <-- Adapter(item)
+|    |     Opcion 2                  |                   |      | 
+|    |     Opcion 3                  |                   |      |
+|    |     Opcion 1                  |                   |      |
+|    |     Opcion 1                  |                   |      |
+|    +---------------------------------------------------+      |
+|         +---------+             +---------+                   |
+|         | Aceptar |             |Cancelar |                   | <-- Button/Button 
+|         +---------+             +---------+                   |
++---------------------------------------------------------------+
+
+```
+
+
+```text
++---------------------------------------------------------------+ <-- LinearLayout 
+|   Titulo                                                      | <-- textView
+|   Subtitulo                                                   | <-- textView
+|   + -------------------------------------------------------+  |
+|   | +-------------------------------+   +----------------+ |  | 
+|   | |           Escriba             |   |      Agrega    | |  | <-- EditText/Button
+|   | +-------------------------------+   +----
+------------+ |  |
+|   + -------------------------------------------------------|  |
+|   +--------------------------------------------------------+  | <-- RecycleView 
+|   |                   Telefono                             |  | <-- CardView(header)
+|   +--------------------------------------------------------+  |
+|   |                                                        |  | <-- Adapter(item)
+|   |                                                        |  | 
+|   |                                                        |  |
+|   |                                                        |  |
+|   |                                                        |  |
+|   +--------------------------------------------------------+  |
++---------------------------------------------------------------+
+
+```
+
